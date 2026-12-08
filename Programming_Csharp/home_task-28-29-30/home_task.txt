@@ -1,0 +1,5 @@
+1. Constructer
+2. Crud Object
+3. Semenar & Practic
+4. Class 5ta create qilish kegin CRUD
+5. List & LinkedList - what different

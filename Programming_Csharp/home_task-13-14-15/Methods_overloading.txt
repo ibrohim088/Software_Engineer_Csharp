@@ -1,0 +1,60 @@
+
+1. hisoblaNarx nomli overload method yarating. 1-variant: (narx: number, soni: number): number - jami summani qaytaradi. 2-variant: (narx: number, soni: number, chegirmaFoiz: number): number - chegirma bilan jami summani qaytaradi. Agar soni 10 tadan ko'p bo'lsa qo'shimcha 5% chegirma qiling (if).
+
+2. salomlash nomli overload method yarating. 1-variant: (ism: string): void - "Salom, Ali!" ni chiqaradi. 2-variant: (ism: string, soat: number): void - soatga qarab "Xayrli tong / kun / kech / tun, Ali!" ni chiqaradi (if). 3-variant: (ism: string, marta: number, takror: boolean): void - salomni berilgan marta takrorlab chiqaradi (loop).
+
+3. hisoblaYuz nomli overload method yarating (xonaning maydoni uchun). 1-variant: (tomon: number): number - kvadrat xona yuzini qaytaradi. 2-variant: (boy: number, en: number): number - to'g'riburchakli xona yuzini qaytaradi. Agar tomonlar 0 yoki manfiy bo'lsa 0 qaytaring (if).
+
+4. toLov nomli overload method yarating (taksi uchun). 1-variant: (km: number): number - 1 km 2 000 so'mdan hisoblaydi, lekin minimal narx 10 000 so'm (if). 2-variant: (km: number, kutishDaqiqa: number): number - kutishning har daqiqasi uchun 500 so'm qo'shadi. 3-variant: (km: number, kutishDaqiqa: number, tarif: string): number - "komfort" tarifda narx 1.5 baravar ko'p (if).
+
+5. chiqarJadval nomli overload method yarating. 1-variant: (son: number): void - shu son uchun 1 dan 10 gacha ko'paytirish jadvalini chiqaradi (loop). 2-variant: (son: number, gacha: number): void - 1 dan "gacha" sonigacha ko'paytirish jadvalini chiqaradi (loop).
+
+6. maoshHisobla nomli overload method yarating. 1-variant: (soatlikMaosh: number, soat: number): number - oylik maoshni qaytaradi. 2-variant: (soatlikMaosh: number, soat: number, ishlaganYil: number): number - ishlagan yilga qarab bonus qo'shadi: 5 yildan ko'p - 20%, 2-5 yil - 10% (if). Har ikkalasida ham 160 soatdan ortiq ishlangan har soat 1.5 baravar to'lanadi (if).
+
+7. bahoQoy nomli overload method yarating. 1-variant: (ball: number): string - ballga qarab "5", "4", "3", "2" bahoni qaytaradi (if). 2-variant: (ball1: number, ball2: number, ball3: number): string - 3 ta ballning o'rtachasini hisoblab bahoni qaytaradi.
+
+8. pulAlmashtir nomli overload method yarating (valyuta ayirboshlash). 1-variant: (dollar: number): number - dollarni so'mga o'tkazadi (kurs 12 800). 2-variant: (summa: number, valyuta: string): number - "USD", "EUR", "RUB" valyutalaridan so'mga o'tkazadi (if). Noma'lum valyuta bo'lsa 0 qaytaring.
+
+9. sanash nomli overload method yarating. 1-variant: (gacha: number): void - 1 dan berilgan songacha sanaydi (loop). 2-variant: (dan: number, gacha: number): void - "dan" dan "gacha" gacha sanaydi. Agar dan > gacha bo'lsa teskari sanaydi (if + loop). 3-variant: (dan: number, gacha: number, qadam: number): void - berilgan qadam bilan sanaydi.
+
+10. tekshirParol nomli overload method yarating. 1-variant: (parol: string): boolean - parol uzunligi 8 dan katta yoki teng bo'lsa true qaytaradi (if). 2-variant: (login: string, parol: string): boolean - login "admin" va parol "12345678" bo'lsa true qaytaradi (if).
+
+11. omonat nomli overload method yarating. 1-variant: (summa: number, yil: number): number - yillik 20% foiz bilan n yildan keyingi summani qaytaradi (loop). 2-variant: (summa: number, yil: number, foiz: number): number - berilgan foiz bilan hisoblaydi (loop). 3-variant: (summa: number, yil: number, foiz: number, oylikQoshimcha: number): number - har oy qo'shimcha pul qo'shib borilsa, yakuniy summani qaytaradi (loop).
+
+12. chipta nomli overload method yarating (kinoteatr). 1-variant: (yosh: number): number - yoshga qarab narx qaytaradi: 7 yoshgacha bepul, 7-17 - 20 000, 18-59 - 40 000, 60+ - 15 000 (if). 2-variant: (yosh: number, kishilarSoni: number): number - shu yoshdagi bir nechta odam uchun jami narx. 5 kishidan ko'p bo'lsa 10% chegirma (if).
+
+13. kattasi nomli overload method yarating (ikki do'konning narxlarini solishtirish). 1-variant: (a: number, b: number): number - ikki narxdan kattasini qaytaradi (if). 2-variant: (a: number, b: number, c: number): number - uchta narxdan kattasini qaytaradi (if).
+
+14. kichigi nomli overload method yarating (eng arzon narxni topish). 1-variant: (a: number, b: number): number. 2-variant: (a: number, b: number, c: number): number. 3-variant: (narxlar: number[]): number - massivdagi eng kichik narxni qaytaradi (loop).
+
+15. yigindi nomli overload method yarating (kunlik xarajatlar). 1-variant: (a: number, b: number): number. 2-variant: (a: number, b: number, c: number): number. 3-variant: (xarajatlar: number[]): number - massivdagi barcha xarajatlar yig'indisini qaytaradi (loop).
+
+16. ortacha nomli overload method yarating (talabaning baholari). 1-variant: (a: number, b: number): number. 2-variant: (a: number, b: number, c: number): number. 3-variant: (baholar: number[]): number - massivdagi baholarning o'rtachasini qaytaradi (loop). Massiv bo'sh bo'lsa 0 qaytaring (if).
+
+17. yetkazibBerish nomli overload method yarating (internet do'kon). 1-variant: (summa: number): number - summa 200 000 dan ko'p bo'lsa yetkazib berish bepul (0), aks holda 15 000 qaytaradi (if). 2-variant: (summa: number, shahar: string): number - "Toshkent" bo'lsa 1-variant qoidasi, boshqa shaharlarga 30 000 qaytaradi (if).
+
+18. chizChiziq nomli overload method yarating. 1-variant: (uzunlik: number): void - "*" belgisidan berilgan uzunlikdagi chiziq chiqaradi (loop). 2-variant: (uzunlik: number, belgi: string): void - berilgan belgidan chiziq chiqaradi (loop). 3-variant: (eni: number, boyi: number, belgi: string): void - belgidan to'rtburchak chiqaradi (ichma-ich loop).
+
+19. kommunal nomli overload method yarating. 1-variant: (elektrKvt: number): number - 200 kVt gacha 600 so'm, undan ortig'i 900 so'mdan hisoblaydi (if). 2-variant: (elektrKvt: number, gazM3: number): number - gaz uchun 1 m3 - 1 500 so'm qo'shib jami summani qaytaradi. 3-variant: (elektrKvt: number, gazM3: number, suvM3: number): number - suv uchun 1 m3 - 2 500 so'm qo'shadi.
+
+20. tubSonlar nomli overload method yarating (o'yinda bonus joylari tub raqamli o'rindiqlarda). 1-variant: (gacha: number): void - 2 dan berilgan songacha tub sonlarni chiqaradi (loop + if). 2-variant: (dan: number, gacha: number): void - oraliqdagi tub sonlarni chiqaradi. 3-variant: (dan: number, gacha: number, faqatSoni: boolean): number - tub sonlarni chiqarmasdan, ularning sonini qaytaradi.
+
+21. qarzToLov nomli overload method yarating. 1-variant: (qarz: number, oylikTolov: number): number - qarz necha oyda to'lanishini qaytaradi (loop). 2-variant: (qarz: number, oylikTolov: number, oylikFoiz: number): number - har oy qarzga foiz qo'shilsa, necha oyda to'lanishini qaytaradi (loop). Agar oylik to'lov foizdan kam bo'lsa -1 qaytaring (if).
+
+22. batareya nomli overload method yarating. 1-variant: (zaryad: number): string - zaryadga qarab "Kam", "O'rtacha", "To'liq" qaytaradi (if). 2-variant: (zaryad: number, soatlikSarf: number): number - telefon necha soat ishlashini qaytaradi (loop: zaryad 0 bo'lguncha sarflab boring).
+
+23. formatlaVaqt nomli overload method yarating. 1-variant: (daqiqa: number): string - "2 soat 15 daqiqa" ko'rinishida qaytaradi. 2-variant: (soniya: number, soniyadami: boolean): string - "1 soat 5 daqiqa 30 soniya" ko'rinishida qaytaradi. Agar soat 0 bo'lsa soatni yozmang (if).
+
+24. sinfRoyxati nomli overload method yarating. 1-variant: (ismlar: string[]): void - o'quvchilarni "1. Ali", "2. Vali" ko'rinishida chiqaradi (loop). 2-variant: (ismlar: string[], harf: string): void - faqat berilgan harf bilan boshlanadigan ismlarni chiqaradi (loop + if).
+
+25. haroratOtkaz nomli overload method yarating. 1-variant: (selsiy: number): number - Selsiyni Farengeytga o'tkazadi. 2-variant: (qiymat: number, qayerga: string): number - qayerga "F" bo'lsa Farengeytga, "K" bo'lsa Kelvinga o'tkazadi (if). 3-variant: (haroratlar: number[]): number[] - massivdagi barcha Selsiy qiymatlarni Farengeytga o'tkazib, yangi massiv qaytaradi (loop).
+
+26. jarima nomli overload method yarating (yo'l harakati). 1-variant: (tezlik: number): number - ruxsat etilgan tezlik 60. 20 km/soatgacha oshsa 300 000, undan ko'p oshsa 800 000 so'm jarima qaytaradi, oshmasa 0 (if). 2-variant: (tezlik: number, ruxsatEtilgan: number): number - berilgan ruxsat etilgan tezlik bo'yicha hisoblaydi. 3-variant: (tezliklar: number[], ruxsatEtilgan: number): number - bir oydagi barcha qoidabuzarliklar uchun jami jarimani qaytaradi (loop).
+
+27. kitobOqish nomli overload method yarating. 1-variant: (betlar: number, kunlikBet: number): number - kitob necha kunda tugashini qaytaradi. 2-variant: (betlar: number, ishKuniBet: number, damOlishBet: number): number - dushanbadan boshlab, ish kunlari va dam olish kunlari har xil bet o'qilsa, necha kunda tugashini qaytaradi (loop + if).
+
+28. kabisaYil nomli overload method yarating. 1-variant: (yil: number): boolean - yil kabisa yili bo'lsa true qaytaradi (if). 2-variant: (dan: number, gacha: number): number - oraliqdagi kabisa yillari sonini qaytaradi (loop). 3-variant: (dan: number, gacha: number, chiqar: boolean): void - oraliqdagi kabisa yillarini ekranga chiqaradi.
+
+29. chek nomli overload method yarating (do'kon kassasi). 1-variant: (nom: string, narx: number): void - bitta mahsulot uchun chek chiqaradi. 2-variant: (nom: string, narx: number, soni: number): void - mahsulot soni bilan chek chiqaradi. 3-variant: (nomlar: string[], narxlar: number[]): void - barcha mahsulotlarni ro'yxat qilib, oxirida jami summani chiqaradi (loop). Jami 300 000 dan oshsa 5% chegirma qo'llang (if).
+
+30. bankomat nomli overload method yarating. 1-variant: (balans: number): void - balansni ekranga chiqaradi. 2-variant: (balans: number, yechish: number): number - pul yetarli bo'lsa yangi balansni qaytaradi, yetarli bo'lmasa "Mablag' yetarli emas" deb chiqarib, eski balansni qaytaradi (if). 3-variant: (balans: number, amallar: number[]): number - musbat son pul qo'yish, manfiy son pul yechish. Barcha amallarni ketma-ket bajarib, yakuniy balansni qaytaradi. Balans yetmagan amalni o'tkazib yuboring (loop + if + continue).

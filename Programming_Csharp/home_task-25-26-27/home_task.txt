@@ -1,0 +1,41 @@
+27.10.2026 - otib berilishi kerak bolgan kun bu kun ichida 3 para bor 
+17.11.2026 - otib berilishi kerak bolgan kun bu kun ichida 3 para bor 
+
+Jami otib berilishi kerak bolgan darslar soni 6 para 80 minutdan
+
+
+darsla qop ketdi
+
+casting ===> implicit, explicit
+
+implicit - вручную
+explicit - автоматически
+
+
+ref & out
+boxing & unboxing
+run time, compile time, IL(intermidid languages), jit compiler, CLR (common languages run time)
+OOP, object, class
+
+
+run time - 
+
+compilator ishlashi: c#, f#, visual basic - har birini o'zining compilatori bor Intermidid languages ga compilator otqazadi undan kegin jit compiler 0 va 1 ga otkazadi.
+copile time -----> Intermidid languages ---------> jit compiler ----> 0 va 1 ga otkazib beradi
+
+
+HOME TASK:
+ustoz bilmagan narsalarni bilib kelish:
+(run time, compile time, IL(intermidid languages), jit compiler, CLR (common languages run time)) shu mavzi haqida
+
+
+OOP - это парадигма это способ
+class - propertiy, field, constructor, methods
+
+
+```
+Внутри C# используется компилятор Roslyn (Платформа компилятора .NET).
+• Roslyn написан на самих языках C# и Visual Basic и имеет открытый исходный код.
+• Он встроен внутрь .NET SDK и таких сред разработки, как Visual Studio и JetBrains Rider.
+• Roslyn компилирует исходный код на C# в IL-код (промежуточный язык Microsoft Intermediate Language), который затем выполняется виртуальной машиной .NET [CLR] с помощью JIT-компилятора (Just-In-Time) в машинный код процессора
+```

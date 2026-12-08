@@ -1,0 +1,152 @@
+Quyidagi savolar funksiyada ishlansin
+
+
+1.	minCat
+2ta a va b satr berilgan. Katta satrni oxirini kichik satr uzunligicha qoldiring va yakunda ikkita bir xil uzunlikdagi satrlarni qoshib qaytaring. Agar satrlar uzunligi teng bolsa, oddiygina shularni qoshib qaytaring.
+
+minCat("Hello", "Hi") → "loHi"
+minCat("Hello", "java") → "ellojava"
+minCat("java", "Hello") → "javaello"
+
+2.	conCat
+2ta a va b satrlar berilgan. a satr davomidan b satrni qoyib natijani qaytaring. Agar a satrni oxirgi belgisi b satrni 1-belgisi bilan bir xil bolsa, bu belgilarni 1tasini hisobga oling.
+
+conCat("abc", "cat") → "abcat"
+conCat("dog", "cat") → "dogcat"
+conCat("abc", "") → "abc"
+
+3.	theEnd
+Satr va Boolean tipidagi front nomli o’zgaruvchi berilgan. Agar front – true bo’lsa, satrni birinchi harfini, front – false bo’lsa, satrni oxirgi harfini qaytaring.
+
+theEnd("Hello", true) → "H"
+theEnd("Hello", false) → "o"
+theEnd("oh", true) → "o"
+
+4.	firstHalf
+Juft uzunlikdagi satr berilgan. Shu satrni birinchi yarmini qaytaring.
+
+firstHalf("WooHoo") → "Woo"
+firstHalf("HelloThere") → "Hello"
+firstHalf("abcdef") → "abc"
+
+5.	frontAgain
+Satr berilgan. Agar satrni oxiri satrni birinchi 2ta belgisi bilan tugasa, true qaytaring.
+
+frontAgain("edited") → true
+frontAgain("edit") → false
+frontAgain("ed") → true
+
+6. 1 ta string berilgan. Shu stringdagi kichik harflarni o'chirib qaytaruvchi funksiya tuzing.
+
+7.	makeOutWord
+2ta a va b satr berilgan. a satr uzunligi 4ga tengligi malum. a satrni 2 va 3-harflari o’rtasiga b satrni joylashtirib natijani qaytaring.
+
+makeOutWord("<<>>", "Yay") → "<<Yay>>"
+makeOutWord("<<>>", "WooHoo") → "<<WooHoo>>"
+makeOutWord("[[]]", "word") → "[[word]]"
+
+8.	nTwice
+Satr va n soni berilgan. Satrni birinchi n ta harfi va oxirgi n ta harfidan iborat yangi satrni qaytaring.
+
+nTwice("Hello", 2) → "Helo"
+nTwice("Chocolate", 3) → "Choate"
+nTwice("Chocolate", 1) → "Ce"
+
+9.	firstTwo
+Satr berilgan. Ushbu satrni birinchi 2ta harfini returnga qaytaring. Agar satr uzunligi 2dan kichik bolsa, osha satrni ozini qaytaring.
+
+firstTwo("Hello") → "He"
+firstTwo("abcdefg") → "ab"
+firstTwo("ab") → "ab"
+
+10.	makeAbba
+Ikkita a va b satr berilgan. Natijani abba ketma-ketlikda qaytaring. Masalan, “Hi” va “Bye” satrlar bolsa, natija “HiByeByeHi” bolsin.
+
+makeAbba("Hi", "Bye") → "HiByeByeHi"
+makeAbba("Yo", "Alice") → "YoAliceAliceYo"
+makeAbba("What", "Up") → "WhatUpUpWhat"
+
+11.	seeColor
+Satr berilgan. Agar satr “red” yoki “blue” bilan boshlansa, shu rangni qaytaring. aks holda bosh stringni qaytaring.
+
+seeColor("redxx") → "red"
+seeColor("xxred") → ""
+seeColor("blueTimes") → "blue"
+
+12.	withoutEnd
+Kamida 2ta harfdan iborat satr berilgan. Shu satrni boshidagi va oxiridagi harflarisiz natijani qaytaring.
+
+withoutEnd("Hello") → "ell"
+withoutEnd("java") → "av"
+withoutEnd("coding") → "odin"
+
+13. 1 ta string berilgan. Shu stringdagi katta harflarni o'chirib qaytaruvchi funksiya tuzing.
+
+14. 1 ta string berilgan. Shu stringdagi ' ' (space) belgilarini o'chirib qaytaruvchi funksiya tuzing.
+
+15. 1 ta string berilgan. Shu stringdagi raqamlarni o'chirib qaytaruvchi funksiya tuzing.
+
+16.	nonStart
+Uzunligi kamida 1ga teng bo’lgan 2ta satr berilgan. Ushbu satrlarni 1-harflarini hisobga olmasdan, satrlarni qo’shib natijani qaytaring.
+
+nonStart("Hello", "There") → "ellohere"
+nonStart("java", "code") → "avaode"
+nonStart("shotl", "java") → "hotlava"
+
+17.	helloName
+Name nomli satr berilgan, masalan “Aziz”, ushbu korinishda natijani qaytaring(return qiling): “Hello Aziz!”.
+
+helloName("Bob") → "Hello Bob!"
+helloName("Alice") → "Hello Alice!"
+helloName("X") → "Hello X!"
+
+18.	middleThree
+Toq uzunlikdagi satr berilgan. Satrni o’rtasidagi 3ta harfdan iborat yangi satrni qaytaring.
+
+middleThree("Candy") → "and"
+middleThree("and") → "and"
+middleThree("solving") → "lvi"
+
+19.	extraEnd.
+Uzunligi kamida 2ga teng bolgan satr berilgan. Shu satrni oxirgi 2ta harfini  3 marta yonma-yon qilib natijani qaytaring.
+
+extraEnd("Hello") → "lololo"
+extraEnd("ab") → "ababab"
+extraEnd("Hi") → "HiHiHi"
+
+20. 1 ta string berilgan. Shu stringdagi '@' belgilarini o'chirib qaytaruvchi funksiya tuzing.
+
+21.	comboString
+2ta a va b satrlar berilgan. Shu satrlarni eng kichik uzunlikdagisi short, eng uzuni long bo’lsin. short+long+short korinishda natijani qaytaring.
+
+comboString("Hello", "hi") → "hiHellohi"
+comboString("hi", "Hello") → "hiHellohi"
+comboString("aaa", "b") → "baaab"
+
+22.	withoutX
+Satr berilgan. Agar satrni birinchi yoki oxirgi belgisi ‘x’ bolsa, shu ‘x’larni olib tashlab, satrni qaytaring, aks holda satrni o’zini qaytaring.
+
+withoutX("xHix") → "Hi"
+withoutX("xHi") → "Hi"
+withoutX("Hxix") → "Hxi"
+
+23.	lastTwo
+Satr berilgan. Satrni oxirgi 2ta harfini almashtirgan holda natijani qaytaring.
+
+lastTwo("coding") → "codign"
+lastTwo("cat") → "cta"
+lastTwo("ab") → "ba"
+
+24.	deFront
+Satr berilgan. Satrni boshidagi 2ta belgisini olib tashlang, lekin birinchi belgi ‘a’ bolsa, qoldiring, ikkinchi belgi ‘b’ bolsa, buni ham qoldiring. Natijani qaytaring.
+
+deFront("Hello") → "llo"
+deFront("java") → "va"
+deFront("away") → "aay"
+
+25.	left2
+Satr berilgan. Satrni birinchi 2ta harfini olib, davomiga qo’yib, natijani qaytaring.
+
+left2("Hello") → "lloHe"
+left2("java") → "vaja"
+left2("Hi") → "Hi"

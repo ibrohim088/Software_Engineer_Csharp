@@ -1,0 +1,108 @@
+
+1. salomBer(ism: string): void protsedurasini yozing. U foydalanuvchining ismini qabul qilib, "Assalomu alaykum, Ali! Xush kelibsiz!" ko'rinishida ekranga chiqarsin.
+
+2. xaridSummasi(narx: number, miqdor: number): number metodini yozing. U mahsulot narxi va miqdorini qabul qilib, to'lanadigan summani qaytarsin.
+
+3. chegirmaliNarx(narx: number, foiz: number): number metodini yozing. U mahsulot narxi va chegirma foizini qabul qilib, chegirmadan keyingi narxni qaytarsin.
+
+4. yoshniHisobla(tugilganYil: number, hozirgiYil: number): number metodini yozing. U odamning yoshini qaytarsin.
+
+5. chekChiqar(mahsulot: string, narx: number, miqdor: number): void protsedurasini yozing. U do'kon chekini quyidagi ko'rinishda ekranga chiqarsin:
+   Mahsulot: Olma
+   Narxi: 18000 so'm
+   Miqdori: 3
+   Jami: 54000 so'm
+
+6. selsiydanFarengeytga(c: number): number metodini yozing. U Selsiydagi haroratni Farengeytga o'tkazib qaytarsin. (F = C * 9 / 5 + 32)
+
+7. dollardanSomga(dollar: number, kurs: number): number metodini yozing. U dollar miqdorini so'mga o'tkazib qaytarsin.
+
+8. voyagaYetganmi(yosh: number): boolean metodini yozing. Agar odam 18 yoki undan katta bo'lsa true, aks holda false qaytarsin.
+
+9. kirishgaRuxsat(yosh: number): void protsedurasini yozing. U 8-masaladagi voyagaYetganmi() metodidan foydalanib, "Kirishga ruxsat berildi" yoki "Kirish taqiqlangan" deb ekranga chiqarsin.
+
+10. xonaYuzi(boy: number, en: number): number metodini yozing. U xonaning yuzini qaytarsin. Shu metoddan foydalanib, 3 ta xonali kvartiraning umumiy yuzini hisoblang.
+
+11. bmiHisobla(vazn: number, boy: number): number metodini yozing. U tana massasi indeksini qaytarsin. bmiNatija(bmi: number): string metodini ham yozing. U "Vazn yetishmaydi", "Normal", "Ortiqcha vazn" yoki "Semizlik" degan matnni qaytarsin.
+
+12. bahoQoy(ball: number): number metodini yozing. U 0-100 ball qabul qilib, 86-100 uchun 5, 71-85 uchun 4, 56-70 uchun 3, qolganlari uchun 2 baho qaytarsin.
+
+13. ortachaBaho(b1: number, b2: number, b3: number): number metodini yozing. U talabaning 3 ta bahosining o'rtachasini qaytarsin.
+
+14. qolgaTegadiganMaosh(maosh: number): number metodini yozing. Maoshdan 12% soliq ushlanadi. U qo'lga tegadigan summani qaytarsin.
+
+15. maoshVaraqasi(ism: string, maosh: number): void protsedurasini yozing. U ishchining ismi, umumiy maoshi, soliq summasi va qo'lga tegadigan maoshini chiroyli ko'rinishda ekranga chiqarsin. Hisoblash uchun 14-masaladagi metoddan foydalaning.
+
+16. taksiNarxi(km: number): number metodini yozing. Dastlabki 3 km uchun 10 000 so'm, keyingi har bir km uchun 2 000 so'm olinadi. U taksi narxini qaytarsin.
+
+17. svetofor(rang: string): void protsedurasini yozing. U "qizil", "sariq" yoki "yashil" rangni qabul qilib, haydovchiga "To'xtang", "Tayyorlaning" yoki "Yuring" deb ekranga chiqarsin.
+
+18. kabisaYilmi(yil: number): boolean metodini yozing. Yil kabisa yili bo'lsa true, aks holda false qaytarsin.
+
+19. kabisaYillarniChiqar(boshi: number, oxiri: number): void protsedurasini yozing. U berilgan oraliqdagi barcha kabisa yillarini ekranga chiqarsin. Tekshirish uchun 18-masaladagi metoddan foydalaning.
+
+20. fasl(oy: number): string metodini yozing. U oy raqamini (1-12) qabul qilib, "Qish", "Bahor", "Yoz" yoki "Kuz" qaytarsin.
+
+21. salomlashish(soat: number): string metodini yozing. U soatga qarab "Xayrli tong", "Xayrli kun", "Xayrli kech" yoki "Xayrli tun" qaytarsin.
+
+22. orqagaSanash(n: number): void protsedurasini yozing. U raketa uchishidan oldin n dan 1 gacha sanab, oxirida "Start!" deb ekranga chiqarsin.
+
+23. kopaytirishJadvali(son: number): void protsedurasini yozing. U berilgan son uchun 1 dan 10 gacha ko'paytirish jadvalini ekranga chiqarsin.
+
+24. nechaKundaYigiladi(maqsad: number, kunlik: number): number metodini yozing. Bola har kuni kunlik summa yig'adi. U maqsad summaga necha kunda yetishini qaytarsin.
+
+25. omonat(summa: number, foiz: number, yil: number): number metodini yozing. Omonat har yili foiz qadar o'sadi. U berilgan yildan keyingi omonat summasini qaytarsin (sikl ishlating).
+
+26. omonatJadvali(summa: number, foiz: number, yil: number): void protsedurasini yozing. U har yil oxiridagi omonat summasini "1-yil: ...", "2-yil: ..." ko'rinishida ekranga chiqarsin.
+
+27. parolKuchi(parol: string): string metodini yozing. Parol uzunligi 6 dan kam bo'lsa "Kuchsiz", 6-10 bo'lsa "O'rtacha", 10 dan uzun bo'lsa "Kuchli" qaytarsin.
+
+28. loginTekshir(login: string, parol: string): boolean metodini yozing. Login "admin" va parol "12345" bo'lsa true, aks holda false qaytarsin.
+
+29. tizimgaKirish(login: string, parol: string): void protsedurasini yozing. U 28-masaladagi metoddan foydalanib, "Xush kelibsiz!" yoki "Login yoki parol xato" deb ekranga chiqarsin.
+
+30. benzinKerak(masofa: number, sarf100: number): number metodini yozing. U masofa va mashinaning 100 km ga sarfini qabul qilib, kerakli benzin miqdorini qaytarsin. yolXarajati(masofa: number, sarf100: number, narx: number): number metodini ham yozing. U benzinKerak() dan foydalanib, yo'l uchun ketadigan pulni qaytarsin.
+
+31. kitobniTugatish(betlar: number, kunlik: number): number metodini yozing. U kitobni necha kunda o'qib tugatishni qaytarsin.
+
+32. avtobusSoni(oquvchilar: number, orinlar: number): number metodini yozing. U sayohatga nechta avtobus kerakligini qaytarsin.
+
+33. vaqtniFormatla(daqiqa: number): string metodini yozing. U daqiqani "2 soat 15 daqiqa" ko'rinishidagi matnga aylantirib qaytarsin.
+
+34. kinoChiptasi(yosh: number): number metodini yozing. 7 yoshgacha bepul, 7-17 yosh 20 000, 18-59 yosh 40 000, 60 dan katta 15 000 so'm. U chipta narxini qaytarsin. Shu metoddan foydalanib, oila (ota, ona va 2 farzand) uchun jami chipta narxini hisoblang.
+
+35. elektrTolovi(kvt: number): number metodini yozing. 200 kVt*soatgacha har biri 600 so'm, undan ortig'i 900 so'mdan hisoblanadi. U oylik to'lovni qaytarsin.
+
+36. kommunalHisobot(elektr: number, gaz: number, suv: number): void protsedurasini yozing. U har bir to'lovni va jami kommunal to'lovni ekranga chiqarsin.
+
+37. qaytim(narx: number, pul: number): number metodini yozing. U xaridorga qaytariladigan qaytimni qaytarsin. Agar pul yetmasa -1 qaytarsin.
+
+38. kupyuralargaAjrat(summa: number): void protsedurasini yozing. U summani 50 000, 20 000, 10 000, 5 000 va 1 000 so'mlik kupyuralarga eng kam kupyura sonida ajratib, har biridan nechta kerakligini ekranga chiqarsin.
+
+39. raqamlarYigindisi(son: number): number metodini yozing. U sonning raqamlari yig'indisini qaytarsin (masalan, PIN kod yoki seyf kodi uchun).
+
+40. teskari(son: number): number metodini yozing. U sonni teskari tartibda qaytarsin (masalan, 1234 -> 4321).
+
+41. telefonniYashir(raqam: string): string metodini yozing. U telefon raqamining faqat oxirgi 4 ta raqamini ko'rsatib, qolganlarini "*" bilan almashtirib qaytarsin. (Masalan, "901234567" -> "*****4567")
+
+42. kreditOylikTolov(summa: number, foiz: number, oylar: number): number metodini yozing. U foiz bilan birga qaytariladigan oylik to'lovni qaytarsin. kreditJadvali(summa: number, foiz: number, oylar: number): void protsedurasini ham yozing. U har oy to'lovdan keyin qolgan qarzni ekranga chiqarsin.
+
+43. kreditBerilsinmi(yosh: number, maosh: number): boolean metodini yozing. Yosh 21 dan 65 gacha va maosh 3 000 000 so'mdan ko'p bo'lsa true qaytarsin.
+
+44. tezlikNazorati(tezlik: number, ruxsat: number): string metodini yozing. Tezlik ruxsat etilganidan 20 km/soatgacha oshsa "Ogohlantirish", 20 dan ko'p oshsa "Jarima", aks holda "Qoidabuzarlik yo'q" qaytarsin.
+
+45. jarimaSummasi(tezlik: number, ruxsat: number): number metodini yozing. Har bir ortiqcha km/soat uchun 10 000 so'm jarima hisoblanadi. U jarima summasini qaytarsin. 44-masaladagi metod bilan birgalikda ishlating.
+
+46. kinoZalSxemasi(qatorlar: number, joylar: number): void protsedurasini yozing. U ichma-ich sikl yordamida kinoteatr zalidagi barcha o'rindiqlarni "1-qator 1-joy" ko'rinishida ekranga chiqarsin.
+
+47. darsJadvali(darslarSoni: number): void protsedurasini yozing. 1-dars 8:00 da boshlanadi, har bir dars 45 daqiqa, tanaffus 10 daqiqa. U har bir darsning boshlanish va tugash vaqtini ekranga chiqarsin.
+
+48. darajaAniqla(xp: number): number metodini yozing. O'yinda 1-daraja uchun 100 XP, 2-daraja uchun 200 XP, 3-daraja uchun 300 XP va hokazo kerak. U o'yinchi qaysi darajaga yetganini qaytarsin.
+
+49. bankomat(balans: number, amal: number, summa: number): number metodini yozing. Amal 1 bo'lsa pul yechiladi, 2 bo'lsa pul qo'yiladi. U yangi balansni qaytarsin. Pul yetmasa ekranga "Mablag' yetarli emas" deb chiqarib, balansni o'zgartirmasdan qaytarsin.
+
+50. Kichik do'kon dasturi tuzing. Quyidagi metodlarni yozing va ularni birgalikda ishlating:
+   - mahsulotSummasi(narx: number, miqdor: number): number - bitta mahsulot summasini qaytaradi.
+   - chegirma(summa: number): number - summa 300 000 so'mdan oshsa 5% chegirma summasini, aks holda 0 qaytaradi.
+   - chekChop(jami: number, chegirmaSummasi: number): void - jami summa, chegirma va to'lanadigan summani ekranga chiqaradi.
+   3 ta mahsulot uchun hisob-kitob qilib, yakuniy chekni chiqaring.

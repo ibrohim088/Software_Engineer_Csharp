@@ -1,0 +1,149 @@
+create database CUSTOMERS_RENTALS;
+
+CREATE TABLE customers
+(
+    id      SERIAL PRIMARY KEY,
+    name    VARCHAR(100)       not null,
+    phone   VARCHAR(20) unique not null,
+    balance NUMERIC(10, 2)     not null default 0
+);
+
+INSERT INTO customers (name, phone, balance)
+VALUES ('Ali', '901111111', 500000),
+       ('Vali', '902222222', 300000),
+       ('Sardor', '903333333', 900000),
+       ('Madina', '904444444', 200000),
+       ('Aziza', '905555555', 600000)
+on conflict do nothing;
+
+CREATE TABLE rentals
+(
+    id          SERIAL PRIMARY KEY,
+    customer_id int references customers (id) not null,
+    car_id      int references car (id)       not null,
+
+    rental_date DATE                          not null,
+    return_date DATE                          not null,
+    status      VARCHAR(30)                   not null default 'active'
+);
+
+INSERT INTO rentals (customer_id, car_id, rental_date, return_date, status)
+VALUES (1, 1, '2026-11-20', '2026-11-23', 'completed'),
+       (2, 2, '2026-11-21', '2026-11-24', 'active'),
+       (3, 3, '2026-11-22', '2026-11-25', 'active'),
+       (1, 1, '2026-11-25', '2026-11-27', 'completed'),
+       (4, 4, '2026-11-23', '2026-11-26', 'cancelled'),
+       (5, 3, '2026-11-24', '2026-11-28', 'active'),
+       (3, 2, '2026-11-26', '2026-11-29', 'active'),
+       (2, 4, '2026-11-27', '2026-11-30', 'active')
+on conflict do nothing;
+
+create table car
+(
+    id          serial primary key,
+    car_brand   varchar(50),
+    car_model   varchar(50),
+    car_plate   varchar(20),
+    daily_price NUMERIC(10, 2) not null
+);
+
+INSERT INTO car (car_brand, car_model, car_plate, daily_price)
+VALUES ('Chevrolet', 'Cobalt', '01A111AA', 150000),
+       ('Chevrolet', 'Malibu', '01B222BB', 300000),
+       ('Kia', 'K5', '01C333CC', 350000),
+       ('Hyundai', 'Sonata', '01D444DD', 320000)
+on conflict do nothing;
+
+drop table payment;
+
+create table payment
+(
+    id         serial primary key,
+    customer_id int references customers(id),
+    rentals_id int references rentals (id),
+    payment    NUMERIC(10, 2),
+    create_at  timestamp not null default now(),
+    update_at  timestamp not null default now()
+);
+
+INSERT INTO payment (customer_id, rentals_id, payment)
+VALUES (1, 1, 200000),
+       (1, 1, 150000),
+       (2, 2, 300000),
+       (3, 3, 350000),
+       (3, 3, 200000),
+       (1, 4, 300000),
+       (5, 6, 350000),
+       (5, 6, 350000),
+       (3, 7, 300000),
+       (2, 8, 320000)
+on conflict do nothing;
+
+select * from customers;
+select * from rentals;
+select * from car;
+select * from payment;
+
+/*
+4-topshiriq. O'rtacha narxdan qimmat avtomobillar
+Kunlik ijara narxi barcha avtomobillarning o'rtacha kunlik ijara narxidan yuqori bo'lgan avtomobillarni toping.
+
+Yordam: AVG() va scalar subquery'dan foydalaning.
+5-topshiriq. Avtomobil ijaraga olgan mijozlar
+Kamida bir marta avtomobil ijaraga olgan barcha mijozlarni toping.
+
+Yordam: IN operatoridan foydalaning.
+6-topshiriq. Hech qachon avtomobil ijaraga olmagan mijozlar
+Hali birorta ham avtomobil ijaraga olmagan mijozlarni toping.
+
+Yordam: NOT EXISTS yoki NOT IN dan foydalaning.
+7-topshiriq. Eng qimmat avtomobil
+Kunlik ijara narxi eng yuqori bo'lgan avtomobilni toping.
+
+Yordam: MAX() funksiyasidan foydalaning.
+8-topshiriq. Faol ijaraga ega mijozlar
+Hozirda kamida bitta faol ijaraga ega bo'lgan mijozlarni toping.
+
+Mijozlarning ismi va telefon raqamini chiqaring.
+
+Yordam: EXISTS operatoridan foydalaning.
+9-topshiriq. O'rtacha balansdan yuqori balans
+Hisobidagi mablag'i barcha mijozlarning o'rtacha balansidan yuqori bo'lgan mijozlarni toping.
+
+Yordam: Scalar subquery'dan foydalaning.
+10-topshiriq. Kia avtomobilini ijaraga olgan mijozlar
+Kia rusumli avtomobilni ijaraga olgan barcha mijozlarni toping.
+
+Natijada har bir mijoz faqat bir marta chiqishi kerak.
+
+Yordam: IN va subquery'dan foydalaning.
+11-topshiriq. O'rtacha narxdan yuqori ijaralar
+Kunlik ijara narxi barcha ijaralarning o'rtacha kunlik narxidan yuqori bo'lgan ijaralarni toping.
+
+Quyidagi ustunlarni chiqaring:
+- Ijara ID raqami (rental_id)
+- Mijoz ID raqami (customer_id)
+- Kunlik ijara narxi (daily_price)
+Yordam: Correlated yoki scalar subquery'dan foydalaning.
+
+4-qism. Transactions (Tranzaksiyalar) bo'yicha amaliy mashqlar
+12-topshiriq. Muvaffaqiyatli avtomobil ijarasi
+Ali Chevrolet Malibu avtomobilini 3 kunga ijaraga olmoqchi.
+- Kunlik ijara narxi: 300 000 so'm.
+- Ijara muddati: 3 kun.
+Quyidagi amallarni bitta tranzaksiya ichida bajaring:
+1. Tranzaksiyani boshlang (BEGIN).
+2. Ali hisobida yetarli mablag' borligini tekshiring.
+3. Ijara uchun kerakli pulni Ali balansidan ayiring.
+4. active status bilan yangi ijara yozuvini yarating.
+5. Tranzaksiyani tasdiqlang (COMMIT).
+13-topshiriq. Avtomobil ijarasini bekor qilish
+Sardor o'zining faol ijaralaridan birini bekor qilmoqchi.
+
+Quyidagi amallarni bitta tranzaksiya ichida bajaring:
+1. Sardorning faol ijarasini toping.
+2. Ijara statusini cancelled ga o'zgartiring.
+3. Ijara uchun to'langan pulni Sardorning balansiga qaytaring.
+4. Tranzaksiyani tasdiqlang (COMMIT).
+Agar bunday ijara mavjud bo'lmasa, tranzaksiyani bekor qiling (ROLLBACK).
+*/

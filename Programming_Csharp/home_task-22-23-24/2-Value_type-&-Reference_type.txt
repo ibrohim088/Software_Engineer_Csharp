@@ -1,0 +1,6 @@
+2. Value type & Reference type:
+	Value type (тип занчение): bool, double, float, short, int, long - хранится внутри Stack
+	Reference type (ссылочные тип): (char, string, list, object) - хранится внутри Heap
+ 
+внутри него хранится ссылка на refernce type а внутри самого него хранится значение для
+того чтобы работать с reference type надо сначала обратиться к value type в stack а после через ссылку внутри него на сам Heap

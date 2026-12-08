@@ -1,0 +1,234 @@
+================================================================================================
+28. Event & Delegate ---------------------------------------------------------------------------
+================================================================================================
+
+EVENT NIMA?
+- Event - delegate ustidagi himoya qatlami.
+- Event ichida ham delegate bor, lekin class dan tashqarida unga kirish cheklangan.
+- Event class dan tashqarida delegate ga to'g'ridan-to'g'ri murojaat qilishni yopib qo'yadi.
+- Tashqarida faqat ikkita narsa mumkin: += (obuna bo'lish) va -= (obunani bekor qilish).
+
+
+MUAMMO: EVENT YO'Q BO'LSA
+Agar delegate public bo'lsa va event bo'lmasa, class dan tashqarida u bilan hamma narsa qilish mumkin:
+- "=" bilan almashtirish (eski obunachilar o'chib ketadi)
+- null qilib qo'yish (hamma obunachi o'chadi)
+- tashqaridan o'zi chaqirib yuborish (hodisa bo'lmagan bo'lsa ham)
+
+    public Action OnClick;            // oddiy public delegate
+    btn.OnClick = () => ...;          // XAVFLI: eskilari o'chdi
+    btn.OnClick();                    // XAVFLI: tashqaridan chaqirdi
+
+
+YECHIM: EVENT
+    public event Action OnClick;
+
+    btn.OnClick += Metod;     // OK - obuna bo'lish
+    btn.OnClick -= Metod;     // OK - obunani bekor qilish
+    // btn.OnClick = null;    // compile error
+    // btn.OnClick();         // compile error (faqat class ichida chaqiriladi)
+
+
+FARQ JADVALI
+                                      Delegate        Event
+    += (obuna)                        ha              ha
+    -= (bekor qilish)                 ha              ha
+    Tashqaridan = bilan almashtirish  ha (xavfli)     yo'q
+    Tashqaridan chaqirish             ha (xavfli)     yo'q (faqat class ichida)
+
+
+ASOSIY G'OYA
+- Event egasi (class) o'zi chaqiradi, boshqalar faqat obuna bo'ladi yoki obunani bekor qiladi.
+- Bu Publisher / Subscriber pattern.
+
+
+INVOKE VA ?. (null-conditional operator)
+- Invoke() delegate ichidagi metodlarni chaqiradi. action("x") va action.Invoke("x") bir xil.
+- Delegate ichida metod bo'lmasa u null bo'ladi, null ni chaqirsa NullReferenceException chiqadi.
+- Shuning uchun yoziladi: OnClick?.Invoke();   (null bo'lmasa chaqir, null bo'lsa o'tkazib yubor)
+- ?. - null-conditional operator (chap tomon null bo'lsa, o'ng tomon bajarilmaydi).
+- ?? - null-coalescing operator (chap tomon null bo'lsa, o'ng tomondagi qiymat olinadi).
+
+
+KOD 1: DELEGATE vs EVENT (do'kon misoli)
+----------------------------------------------------------------------------------------------
+
+using System;
+
+// ===== 1. DELEGATE bilan (himoyasiz) =====
+public class BadShop
+{
+    public Action? OrderCreated;   // oddiy public delegate
+
+    public void CreateOrder()
+    {
+        Console.WriteLine("Buyurtma yaratildi");
+        OrderCreated?.Invoke();
+    }
+}
+
+// ===== 2. EVENT bilan (himoyalangan) =====
+public class GoodShop
+{
+    public event Action? OrderCreated;   // event
+
+    public void CreateOrder()
+    {
+        Console.WriteLine("Buyurtma yaratildi");
+        OrderCreated?.Invoke();
+    }
+}
+
+public class Program
+{
+    static void SendEmail() { Console.WriteLine("  -> Email yuborildi"); }
+    static void SendSms()   { Console.WriteLine("  -> SMS yuborildi"); }
+
+    public static void Main()
+    {
+        // ---------------- DELEGATE ----------------
+        Console.WriteLine("=== DELEGATE ===");
+        BadShop bad = new BadShop();
+        bad.OrderCreated += SendEmail;
+        bad.OrderCreated += SendSms;
+
+        bad.CreateOrder();
+        // Buyurtma yaratildi
+        //   -> Email yuborildi
+        //   -> SMS yuborildi
+
+        bad.OrderCreated = null;       // XATO: tashqaridan hamma obunachini o'chirdi
+        bad.CreateOrder();
+        // Buyurtma yaratildi           (Email va SMS ketmadi!)
+
+        bad.OrderCreated = SendSms;
+        bad.OrderCreated();            // XATO: buyurtma yo'q, lekin tashqaridan "soxta" xabar yuborildi
+        //   -> SMS yuborildi
+
+
+        // ---------------- EVENT ----------------
+        Console.WriteLine("\n=== EVENT ===");
+        GoodShop good = new GoodShop();
+        good.OrderCreated += SendEmail;   // obuna
+        good.OrderCreated += SendSms;
+
+        good.CreateOrder();
+        // Buyurtma yaratildi
+        //   -> Email yuborildi
+        //   -> SMS yuborildi
+
+        good.OrderCreated -= SendSms;     // obunani bekor qildi
+        good.CreateOrder();
+        // Buyurtma yaratildi
+        //   -> Email yuborildi
+
+        // good.OrderCreated = null;      // compile error
+        // good.OrderCreated();           // compile error
+    }
+}
+
+
+EVENTHANDLER (STANDART PATTERN)
+- EventHandler<T> - tayyor delegate: void (object? sender, T e)
+- sender - hodisani yuborgan obyekt (this), e - hodisa haqidagi ma'lumot.
+- Haqiqiy kodda event odatda shu bilan yoziladi.
+
+    public event EventHandler<OrderEventArgs>? OrderCreated;
+
+    OrderCreated?.Invoke(this, new OrderEventArgs(id));   // class ichida chaqirish
+
+
+KOD 2: EVENTHANDLER BILAN
+----------------------------------------------------------------------------------------------
+
+using System;
+
+public class OrderEventArgs : EventArgs
+{
+    public int OrderId { get; }
+    public OrderEventArgs(int id) => OrderId = id;
+}
+
+public class OrderService
+{
+    public event EventHandler<OrderEventArgs>? OrderCreated;
+
+    public void CreateOrder(int id)
+    {
+        Console.WriteLine($"Order {id} yaratildi");
+        OrderCreated?.Invoke(this, new OrderEventArgs(id));
+    }
+}
+
+public class Program
+{
+    public static void Main()
+    {
+        OrderService service = new OrderService();
+
+        service.OrderCreated += (sender, e) => Console.WriteLine($"  -> Email: order {e.OrderId}");
+        service.OrderCreated += (sender, e) => Console.WriteLine($"  -> SMS: order {e.OrderId}");
+
+        service.CreateOrder(1);
+        // Order 1 yaratildi
+        //   -> Email: order 1
+        //   -> SMS: order 1
+    }
+}
+
+
+QACHON NIMA ISHLATILADI
+- Delegate (Action, Func): metodni parametr sifatida berish, callback, LINQ (Where, Select).
+- Event: obyekt boshqalarga "nimadir bo'ldi" deb xabar berishi kerak bo'lganda
+  (tugma bosildi, order yaratildi, yuklash tugadi). Obunachilar ko'p bo'lishi mumkin.
+
+
+XULOSA
+- Delegate = metodga havola turi (bir yoki bir nechta metod).
+- Event = delegate + himoya (tashqarida faqat += va -=).
+- Event ni faqat o'z class i chaqira oladi.
+- Event dan -= bilan obunani bekor qilmasangiz, memory leak bo'lishi mumkin
+  (publisher obyekti subscriber ni xotirada ushlab turadi).
+
+
+==========================================================================
+28. Event & Delegate - short version
+==========================================================================
+
+DELEGATE
+- Metodga havola saqlaydigan tur.
+- Agar delegate public bo'lsa, class dan tashqarida uni o'zgartirish mumkin:
+  "=" bilan almashtirish, null qilish, tashqaridan o'zi chaqirish.
+
+EVENT
+- Delegate ustidagi himoya qatlami.
+- Event ichida ham delegate bor, lekin class dan tashqarida unga kirish cheklangan.
+- Tashqarida faqat += (obuna bo'lish) va -= (obunani bekor qilish) mumkin.
+- Chaqirishni (Invoke) faqat o'z class i qiladi.
+
+FARQ
+                                      Delegate        Event
+    += va -=                          ha              ha
+    Tashqaridan = bilan almashtirish  ha              yo'q
+    Tashqaridan chaqirish             ha              yo'q
+
+G'OYA
+- Event egasi o'zi chaqiradi, boshqalar faqat obuna bo'ladi.
+- Bu Publisher / Subscriber pattern.
+
+public class Shop
+{
+    public event Action? OrderCreated;     // event
+
+    public void CreateOrder()
+    {
+        Console.WriteLine("Buyurtma yaratildi");
+        OrderCreated?.Invoke();            // faqat class ichida chaqiriladi
+    }
+}
+
+// Tashqarida:
+shop.OrderCreated += SendEmail;    // ✅ obuna
+shop.OrderCreated -= SendEmail;    // ✅ bekor qilish
+// shop.OrderCreated = null;       // ❌ compile error
+// shop.OrderCreated();            // ❌ compile error

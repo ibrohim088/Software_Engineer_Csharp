@@ -1,0 +1,224 @@
+Any (kamida bittasi mos keladimi?)
+sonlar ichida 0 bormi?
+Balli 95 dan yuqori talaba bormi?
+Narxi 50 000 dan qimmat mahsulot bormi?
+
+First (shartga mos birinchi element)
+sonlar dagi birinchi manfiy sonni toping.
+Toshkentlik birinchi talabani toping.
+Narxi 15 000 dan qimmat birinchi mahsulotni toping.
+
+FirstOrDefault (topilmasa default qiymat)
+sonlar dagi 1000 dan katta birinchi sonni toping (natija 0 chiqishini tekshiring).
+Namanganlik birinchi talabani toping. Topilmasa "Topilmadi" deb chiqaring.
+"Ichimlik" kategoriyasidagi birinchi mahsulotni toping va null holatini tekshiring.
+
+Last (shartga mos oxirgi element)
+sonlar dagi oxirgi toq sonni toping.
+Balli 80 dan yuqori bo'lgan oxirgi talabani toping.
+"Meva" kategoriyasidagi oxirgi mahsulotni toping.
+
+LastOrDefault (topilmasa default qiymat)
+sonlar dagi -100 dan kichik oxirgi sonni toping (natija 0 chiqishi kerak).
+25 yoshdan katta oxirgi talabani toping. Topilmasa "Bunday talaba yo'q" deb chiqaring.
+ismlar ichida "Z" harfi bilan boshlanadigan oxirgi ismni toping.
+
+Single (faqat bitta element bo'lishi shart)
+sonlar dan 0 ga teng sonni Single bilan oling.
+Ismi "Madina" bo'lgan talabani toping.
+Single bilan Toshkentlik talabani olishga urinib ko'ring. Qanday xatolik chiqadi va nima uchun? (try-catch bilan ushlang.)
+
+SingleOrDefault (bitta yoki hech biri)
+Ismi "Kamola" bo'lgan talabani toping (null qaytishi kerak).
+Narxi aynan 65 000 bo'lgan mahsulotni toping.
+sonlar ichidan juft manfiy sonni SingleOrDefault bilan olishga urinib ko'ring. Nima uchun default emas, exception chiqadi?
+
+Bonus (bir nechta metodni birga ishlatish):
+
+Toshkentlik talabalarni ball bo'yicha kamayish tartibida saralab, faqat ismlarini chiqaring (Where + OrderByDescending + Select).
+"Meva" kategoriyasidagi mahsulotlarning o'rtacha narxini toping (Where + Average).
+Balli o'rtacha balldan yuqori bo'lgan talabalar sonini toping (Average + Count).
+
+using System.Data;
+
+namespace Lessons_task_49_50_51
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            int[] numbers = { -12, -5, 7, 0, -23, 8, -14, 31, 4, 16, 9, -2, 100 };
+
+            string[] names = { "Ali", "Vali", "Sardor", "Aziza", "Madina", "Jasur", "Zarina", "Bobur" };
+
+            List<Students> students = new()
+            {
+                new() { Name = "Ali",    Age = 19, Scoure = 85, City = "Toshkent" },
+                new() { Name = "Vali",   Age = 21, Scoure = 62, City = "Samarqand" },
+                new() { Name = "Sardor", Age = 20, Scoure = 91, City = "Toshkent" },
+                new() { Name = "Aziza",  Age = 18, Scoure = 74, City = "Buxoro" },
+                new() { Name = "Madina", Age = 22, Scoure = 98, City = "Samarqand" },
+                new() { Name = "Jasur",  Age = 19, Scoure = 55, City = "Andijon" },
+                new() { Name = "Zarina", Age = 20, Scoure = 88, City = "Toshkent" },
+            };
+
+            List<Products> products = new()
+            {
+                new() { Name = "Olma",    Price = 12000, Count = 50,  Category = "Meva" },
+                new() { Name = "Banan",   Price = 18000, Count = 30,  Category = "Meva" },
+                new() { Name = "Non",     Price = 4000,  Count = 100, Category = "Non" },
+                new() { Name = "Sut",     Price = 11000, Count = 0,   Category = "Sut" },
+                new() { Name = "Pishloq", Price = 65000, Count = 8,   Category = "Sut" },
+                new() { Name = "Uzum",    Price = 25000, Count = 15,  Category = "Meva" },
+            };
+
+
+            /* Question ----------------------------------------------------------------
+            Where (shart bilan filtrlash) ------------------------------------------------------------------
+
+            sonlar ichidan faqat musbat juft sonlarni ajratib oling. 
+            var evenNumber = numbers.Where(num => num > 0 && num % 2 == 0);
+
+            foreach (var item in evenNumber)
+            {
+                Console.WriteLine(item);
+            }
+
+            Balli 80 dan yuqori va Toshkentdan bo'lgan talabalarni toping. 
+            var scoureAndCity = students.Where(student => student.Scoure > 80 && student.City == "Toshkent");
+
+            foreach (var item in scoureAndCity)
+            {
+                Console.WriteLine(item.ToString());
+            }
+
+            Console.WriteLine("--------------------");
+
+            foreach (var item in scoureAndCity)
+            {
+                Console.WriteLine(item);
+            }
+
+            Omborda bor (Soni > 0) va narxi 20 000 dan arzon mahsulotlarni chiqaring.
+            var warehousePrice = products.Where(product => product.Count > 0 && product.Price < 20_000);
+
+            foreach (var item in warehousePrice)
+            {
+                Console.WriteLine(item);
+            }
+
+            Select (har bir elementni o'zgartirish) --------------------------------------------------------
+            sonlar ning har bir elementining kvadratidan yangi ro'yxat hosil qiling.
+            var squardNums = numbers.Select(num => num * num);
+            foreach (var item in squardNums)
+            {
+                Console.WriteLine(item);
+            }
+
+            Talabalardan faqat "Ism (Shahar)" ko'rinishidagi satrlar ro'yxatini oling.
+            var studentNameAndCity = students.Select(s => $"{s.Name} ({s.City})");
+            foreach (var item in studentNameAndCity)
+            {
+                Console.WriteLine(item);
+            }
+
+            Har bir mahsulot uchun Nomi va UmumiyQiymat = Narx * Soni maydonli anonim obyekt qaytaring. 
+            var allProduct = products.Select(p => new { Name = p.Name, TotalPrice = p.Price * p.Count });
+            foreach (var item in allProduct)
+            {
+                Console.WriteLine(item);
+            }
+
+            OrderBy (o'sish tartibida) ---------------------------------------------------------------------
+            ismlar ni alifbo bo'yicha tartiblang.
+            var nameSortAZ = names.OrderBy(name => name);
+            foreach (var item in nameSortAZ)
+            {
+                Console.WriteLine(item);
+            }
+
+            Talabalarni yoshi bo'yicha o'sish tartibida chiqaring.
+            var ageSortDesc = students.OrderBy(student => student.Age);
+            foreach (var item in ageSortDesc)
+            {
+                Console.WriteLine(item);
+            }
+
+            Mahsulotlarni narxi bo'yicha arzonidan qimmatiga tartiblang.
+            var sortProductDesc = products.OrderBy(a => a.Price);
+            foreach (var item in sortProductDesc)
+            {
+                Console.WriteLine(item);
+            }
+             
+            OrderByDescending (kamayish tartibida)
+
+            sonlar ni kattadan kichikka tartiblang.
+            var sortNum = numbers.OrderByDescending(n => n);
+            foreach (var item in sortNum)
+            {
+                Console.WriteLine(item);
+            }
+            
+            Talabalarni balli bo'yicha kamayish tartibida chiqaring (reyting jadvali).
+            var sortStudentBall = students.OrderByDescending(student => student.Scoure);
+
+            foreach (var item in sortStudentBall)
+            {
+                Console.WriteLine(item);
+            }
+
+            Mahsulotlarni Soni bo'yicha kamayish tartibida tartiblang.
+            var sortProductDesc = products.OrderByDescending(product => product.Count);
+            foreach (var item in sortProductDesc)
+            {
+                Console.WriteLine(item);
+            }
+            
+            Count (shart bilan sanash)
+
+            sonlar ichida nechta manfiy son borligini toping.
+            var negativeNum = numbers.Count(num => num < 0);
+            Console.WriteLine(negativeNum);
+
+            Samarqandlik talabalar sonini toping.
+            var cityName = students.Count(student => student.City == "Samarqand");
+            Console.WriteLine(cityName);
+
+            "Meva" kategoriyasidagi mahsulotlar sonini toping.
+            var categoryCount = products.Count(p => p.Category == "Meva");
+            Console.WriteLine(categoryCount);
+            
+             
+            Sum (yig'indi)
+            sonlar ning barcha elementlari yig'indisini toping.
+            var sumNum = numbers.Sum();
+            Console.WriteLine(sumNum);
+
+            Barcha talabalarning ballari yig'indisini toping.
+            var allStudentScoure = students.Sum(s => s.Scoure);
+            Console.WriteLine(allStudentScoure);
+
+            Ombordagi barcha mahsulotlarning umumiy qiymatini toping (Narx * Soni). 
+            var totalAmountP = products.Sum(p => p.Price);
+            Console.WriteLine(totalAmountP);
+
+            All (hammasi shartga mos keladimi?)
+            sonlar ning hammasi 200 dan kichikmi?
+            var allNumberLittleThen200 = numbers.All(n => n < 200);
+            Console.WriteLine(allNumberLittleThen200); // true
+
+            Barcha talabalar 18 yoshdan katta yoki teng bo'lganmi?
+
+            Hamma mahsulot omborda bormi (Soni > 0)?
+            var checkAge = students.All(s => s.Age >= 18);
+            Console.WriteLine(checkAge); // true
+            
+            Any (kamida bittasi mos keladimi?)
+            sonlar ichida 0 bormi?
+            Balli 95 dan yuqori talaba bormi?
+            Narxi 50 000 dan qimmat mahsulot bormi?
+            */
+        }
+    }
+}

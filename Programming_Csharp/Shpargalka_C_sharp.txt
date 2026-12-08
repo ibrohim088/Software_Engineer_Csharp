@@ -1,0 +1,1277 @@
+=========================
+All Questions
+
+1. ref & out
+2. Mutable & Immutable
+3. Reference type & Value type
+4. Stack & Heap
+5. Casting: implicit & explicit
+6. Boxing & Unboxing
+7. OOP, class, object, constructor, property, field, methods
+8. OOP with CRUD
+9. List, ArrayList & LinkedList
+10. Run time, Compile time, Intermediate Language (IL), JIT compiler va CLR (Common Language Runtime)
+11. Capacity & Count
+12. String & StringBuilder
+13. Procedure & Methods
+14. Object - главные родитель всего
+15. Null / NULLABLE 
+16. KISS / SOLID / DRY / YANGI / Consistency
+17. Static
+18. Extentions Method
+19. Access Modifier
+20. Encapsulation
+21. Inheritance - линейный наследование, множественное наследование, иреархическое наследование
+22. Polimarfith - есть два типа run time и compile time
+23. Abstraction
+24. Interface
+25. Design pattern vs Design principle
+26. Generic
+27. Delegate
+28. Event & Delegate - farqi
+29. Collection
+30. null-coalescing operator & null-conditional operator
+31. Linq / Lambada / Anonim
+32. ASP.NET core WEB API => API ( middleware / controller / service / modules), JSON (Serialize, Deserialaze), gRPS, DTO, POSTMAN
+33. File lar bilan ishlash 1 qism
+34. try catch finally exceptions
+35. Asynhron coding
+36. ORM
+37. Telegram BOT
+
+
+Home task - 40 - 41 - 42: SOLID haqida 20ta asosi foydali tomini topish kegin 20ta foydasiz tomonini topish
+Home task - 49 - 50 - 51: telegram kanaldagi tasklarni qilish Linq / Lambada / Anonim
+
+All Answers ------------------------------------------------------------------------------------
+================================================================================================
+1. ref & out -----------------------------------------------------------------------------------
+================================================================================================
+ref & out - value type ni huddi reference type daka ishlatish uchun yordam beradi
+
+ref - ozgaruvchi qiymati bolishi shart
+out - ozgaruvchi qiymati bolishi shart emas lekin methods ichida foydalanish
+
+
+================================================================================================
+2. Mutable & Immutable -------------------------------------------------------------------------
+================================================================================================
+
+
+================================================================================================
+3. Reference type & Value type -----------------------------------------------------------------
+================================================================================================
+- Reference type: ссылочный тип данных (string, StringBuilder, List, ArrayList, LinkedList, array).
+- Value type: значимый тип данных (short, int, long, float, double, bool).
+
+================================================================================================
+4. Stack & Heap --------------------------------------------------------------------------------
+================================================================================================
+- Stack: внутри хранится value type. Value type uchun cheklangan o'lchamdagi joy ochiladi, u o'zgarmas bo'ladi.
+- Heap: внутри хранится reference type. Reference type uchun alohida joy ochiladi va uning hajmi oshishi mumkin.
+--------------------------------------------------
+
+================================================================================================
+5. Casting: Impicit & Explicit -----------------------------------------------------------------
+================================================================================================
+
+
+================================================================================================
+6. Boxing & Unboxing ---------------------------------------------------------------------------
+================================================================================================
+boxing - value type dan object type ga otish boxing diyiladi
+unboxing - object type dan value type ga otish unboxing diyiladi
+
+unboxing jarayonida boxing dagi type ga otish shart agar bu bolmasi unda hatolik beradi Compile type hatolik beradi
+
+================================================================================================
+7. OOP, class, object, constructor, property, field, methods -----------------------------------
+================================================================================================
+
+================================================================================================
+8. OOP with CRUD -------------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+9.List, ArrayList, Linkedlist ------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+10. Runtime, Compile time, Intermediate Language, Jit compiler, Common Language Runtime --------
+================================================================================================
+
+================================================================================================
+11. Capacity & Count ---------------------------------------------------------------------------
+================================================================================================
+
+
+================================================================================================
+12. String & StringBuilder ---------------------------------------------------------------------
+================================================================================================
+Heap ichida string uchun alohida manzil bor string ichida shu joyda joylashadi
+
+string va stirngBuilder - reference type dagi data type larga kiradi lekin ikkilasini farqi bor
+
+String:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+string reference type’ga kiradi, lekin o’zini value type kabi tutadi (immutable, == qiymatni solishtiradi).
+String obyektlarining qiymatlari Heap’da turadi, o’zgaruvchida faqat havola (reference) bo’ladi.
+String intern pool - CLR ichidagi hash-jadval bo’lib, Heap’dagi unikal string obyektlariga havolalarni saqlaydi.
+Uning vazifasi qiymatlar dublikat bo’lmasligi: kodda literal sifatida 10 ta "salom" yozilsa, xotirada bitta "salom" obyekti turadi va 10 tasi ham shu bitta obyektga qarab turadi.
+Value type’da esa har bir o’zgaruvchi qiymatning o’z nusxasini saqlaydi, 10 ta qiymat ochilsa 10 ta alohida nusxa bo’ladi. String’da boshqacha ishlaydi.
+String immutable bo’lgani uchun 10 ta "salom" dan birini o’zgartirsam, masalan "salom dunyo" qilsam, "salom dunyo" uchun alohida yangi obyekt ochiladi, qolgan 9 tasi eski obyektga qarab turaveradi.
+Xotiradan kam joy egallash maqsadida shunday qilingan.
+Intern pool avtomatik faqat literallar (va kompilyatsiya vaqtida birlashadigan konstantalar) uchun ishlaydi. Runtime’da yig’ilgan, fayldan yoki foydalanuvchidan olingan string’lar pool’ga avtomatik tushmaydi.
+
+string str1 = "salom";
+string str2 = str1;
+string str3 = "salom dunyo";
+
+Console.WriteLine(str1); // salom
+Console.WriteLine(str2); // salom
+Console.WriteLine(str3); // salom dunyo
+
+str2 = str3;
+str1 = str2;
+
+Console.WriteLine(str1); // salom dunyo
+Console.WriteLine(str2); // salom dunyo
+Console.WriteLine(str3); // salom dunyo
+
+// endi str1, str2, str3 uchalasi ham "salom dunyo" ga qarab turibdi
+// "salom" literal bo'lgani uchun intern pool unga havolani ushlab turadi,
+// shuning uchun GC uni o'chirmaydi
+
+
+================================================================================================
+13. Procedure & Methods ------------------------------------------------------------------------
+================================================================================================
+Procedure - agar function hech narsa qaytarmasa (type void bo’lsa), u procedure bo’ladi.
+Method - agar function nimadir qaytarsa (return type bo’lsa), u method bo’ladi.
+--------------------------------------------------
+
+================================================================================================
+14. Object - Ichida shuncha methods lar asosiy -------------------------------------------------
+================================================================================================
+1. ToString
+2. Equals
+3. GetHashCode
+4. GetType
+5. static Equals
+6. static ReferenceEquals
+
+
+================================================================================================
+15. Null ---------------------------------------------------------------------------------------
+================================================================================================
+
+
+================================================================================================
+16. KISS - Keep it simple, stupid --------------------------------------------------------------
+================================================================================================
+Принцип KISS утверждает, что большинство систем работает лучше всего, если они остаются простыми, а не усложняются.
+Поэтому в области проектирования простота должна быть одной из ключевых целей и следует избегать ненужной сложности.
+Фраза ассоциировалась с авиаконструктором Кларенсом Джонсоном (1910—1990).
+В 1970-х годах широко использовался термин «KISS-принцип» (англ. KISS principle).
+
+Вариации на фразу включают (обычно как эвфемизм для более грубого «stupid»):
+«keep it super simple»,
+«keep it simple, silly»,
+«keep it short and simple»,
+«keep it short and sweet»,
+«keep it simple and straightforward»,
+«keep it small and simple»,
+«keep it simple, soldier»,
+«keep it simple, sailor»,
+«keep it simple, sweetie»
+«keep it stupidly simple» и «keep it sweet and simple»
+
+================================================================================================
+16. SOLID: -------------------------------------------------------------------------------------
+================================================================================================
+SOLID (single responsibility, open–closed, Liskov substitution, interface segregation, dependency inversion) в программировании — мнемонический акроним,
+введённый Майклом Фэзерсом (Michael Feathers) для первых пяти принципов, 
+названных Робертом Мартином в начале 2000-х, которые означали 5 основных принципов объектно-ориентированных проектирования и программирования.
+
+Однако, принципы SOLID применимы не только к объектно-ориентированному программному коду.
+Использование слова «класс» означает лишь инструмент объединения функций и данных в группы.
+Любая программная система имеет такие объединения, например, это может быть «модуль».
+
+Single responsibility principle - У класса должна быть одна причина для изменения.
+Open-closed principle - Классы открыты для расширения, закрыты для изменения. Новое поведение добавляется новым кодом, а не правкой старого.
+Liskov substitution principle - Наследник должен вести себя как базовый класс, чтобы его можно было подставить без поломок.
+Interface segregation principle - Много маленьких специализированных интерфейсов лучше одного большого.
+Dependency inversion principle - Модули верхнего уровня зависят от абстракций, а не от конкретных реализаций.
+
+================================================================================================
+16. DRY - Don’t repeat yourself ----------------------------------------------------------------
+================================================================================================
+DRY (Don’t Repeat Yourself) это принцип разработки: каждый кусок знания или логики должен существовать в системе в одном месте.
+Формулировка из книги «The Pragmatic Programmer»: «Every piece of knowledge must have a single, unambiguous, authoritative representation within a system».
+
+Зачем это нужно:
+Правишь логику один раз, а не в пяти местах.
+Меньше шансов, что копии разойдутся и появятся баги.
+Код короче и проще читать.
+
+Нарушения принципа DRY называют WET — «Write Everything Twice» (рус. Пиши всё дважды) или «We enjoy typing» (рус. Нам нравится печатать).
+Это игра английских слов «dry» (рус. сухой) и «wet» (рус. мокрый).
+
+================================================================================================
+16. YANGI --------------------------------------------------------------------------------------
+================================================================================================
+
+YAGNI (англ. «You aren't gonna need it»; с англ. — «Вам это не понадобится») — процесс и принцип проектирования ПО,
+при котором в качестве основной цели и/или ценности декларируется отказ от избыточной функциональности, — то есть отказ добавления функциональности, в которой нет непосредственной надобности.
+
+Обоснование:
+Согласно адептам принципа YAGNI, желание писать код, который не нужен прямо сейчас,
+но может понадобиться в будущем, приводит к следующим нежелательным последствиям:
+
+-- Тратится время, которое было бы затрачено на добавление, тестирование и улучшение необходимой функциональности.
+
+-- Новые функции должны быть отлажены, документированы и сопровождаться.
+
+-- Новая функциональность ограничивает то, что может быть сделано в будущем, — ненужные новые функции могут впоследствии помешать добавить новые нужные.
+
+-- Пока новые функции действительно не нужны, трудно полностью предугадать, что они должны делать, и протестировать их. Если новые функции тщательно не протестированы, они могут неправильно работать, когда впоследствии понадобятся.
+
+-- Это приводит к тому, что программное обеспечение становится более сложным (подчас чрезмерно сложным).
+
+-- Если вся функциональность не документирована, она может так и остаться неизвестной пользователям, но может создать различные риски для безопасности пользовательской системы.
+
+-- Добавление новой функциональности может привести к желанию ещё более новой функциональности, приводя к эффекту «снежного кома».
+
+================================================================================================
+16. Consistency --------------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+17. static -------------------------------------------------------------------------------------
+================================================================================================
+static kalit sozi nmalar bilan ishlatilinadi - methdos, property, field, class, constructor, linq, delegate - bularni barchasini static kalit sozi bilan birga ishlatilinadi
+
+1. qoida ----------------------------------------------------------------
+static - class ga tegishli bolgan narsa boladi.
+Nan static - object ga tegishli bolgan narsa boladi.
+
+2. qoida ----------------------------------------------------------------
+class ga tegishli bolgan narsaga class name orqali murojat qilinadi
+object ga tegishli bolgan narsaga object name orqali murojat qilinadi
+
+misol uchun (Console, Math) - class lar static ga tegishli.
+
+class ga murojat qilganda - static constructor birinchi bolib va birmarta ishlidi va boshqa ishlamidi
+
+================================================================================================
+18. Extentions Methods -------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+19. Access Modifier ----------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+20. Encapsulation ------------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+21. Inheritance  -------------------------------------------------------------------------------
+================================================================================================
+есть три типа наследование 
+1) линейный наследование - это когда у одного родителя есть всего один наследник.
+2) множественное наследование - это когда у одного родителя есть больше одного наследника.
+3) иреархическое наследование - это когда у родителя есть наследник и у этого наследника есть свой наследник.
+
+для того чтобы сделать override надо чтобы родитель был vertual
+
+base kalit so'zi orqali child class parent class'ning konstruktoridan foydalanadi.
+
+base - bu child class parent class'dan meros olishi uchun.
+Child class parent class'dan meros olgandan keyin, endi child class parent class'ning public (field, property, method, procedure, constructor) elementlaridan foydalana oladi.
+Child class chaqirilganda, avval parent class'ning constructor'i ishlaydi, shundan keyin child class'ning o'zi ishlay boshlaydi.
+
+public - child va boshqa class'lar ichida ishlatsa bo'ladi.
+protected - faqat child class ichida ishlatsa bo'ladi.
+private - hech qayerda ishlatib bo'lmaydi, faqat parent class'ning o'zida ishlatiladi.
+
+================================================================================================
+22. Polimarfith --------------------------------------------------------------------------------
+================================================================================================
+
+Inthertance orqali biz Polimarfith ga erishamiz, kop burchaklik kop qirralik diyiladi yani bitta object oz ichida qolgan object larni olishi palimarfith diyiladi,
+eng kichkina polimarfith methods overloading hisoblanadi. haqiqiy polimarfith dan object olib bolmaydi. parament class child class larni methods larini ishlatadi
+
+compile time ------------------------------------------------------------------------------------------
+overloading - birhil name ostida har hil methods yaratish, har bir methods ichida ozini logikasi boladi
+parametors override - parametorlarni qaytatdan yozsak boladi u ham polimarfith ga kiradi
+
+
+
+Полиморфизм - это когда один и тот же вызов метода работает по-разному в зависимости от реального типа объекта. 
+Код работает с базовым типом, а конкретное поведение определяется во время выполнения.
+
+Типы полимарфизма runtime и compile time
+
+(статические) compile time - перегрузка методов и операторов. работает до того как сделать run
+(динамические) run time - переопределение методов через наследование (virtual/override), абстрактные классы и интерфейсы. работает после того как сделать run
+
+compile time - overloading - Одно имя, разные параметры (количество или тип)
+
+run time - virtual / override / abstract / interface
+
+================================================================================================
+23. Abstraction --------------------------------------------------------------------------------
+================================================================================================
+
+abstraction - malhumlik, nmadir malhum, oddiy moshinaga otirib pedal bosgandan moshida yuradi, qanaqa ishlashi malhum lekin yurgani malum
+
+abstraction - background malhum hisoblanadi har hil ishi qilib berishi mumkin. abstraction orqali switchebel kod yozsa boladi. agar kodni aniqlikga bog'lab qoysak usha joyda yutqizgan bolamiz
+misol uchun biz loyhaga AI ni qoshmoqchimiz kegin biz AI sifatida GPT ni tanladik kegin loyhaga qoshdik bu notog'ri tushunki biz loyhani aniqlikga bog'lab qoydik yani GPT ga.
+agar abstraction bilan ishlamoqchi bolsak unda kod GPT ga emas qanaqadir abstraction ga bog'lash kerak misol uchun AI Tokens digan abstraction ga bog'lab qoydik ekgin bu AI Tokens orqa fonda GPT dan tashqari yana qanaqadir AI larni ishlatib boruradi. kod shunda switchebel boladi
+
+abstraction - compiling lose and type
+
+compiling lose - ikkita narsani abstraction ga bog'lab ishlatamiz, shunda hohlaganimizni ishlatamiz hohlasak birinchi narsani hohlasak ikkinchi narsani
+compiling type - ikkita narsani abstraction ga emas bir biriga bog'limiz bu toridan tori bog'lash hisoblanadi agar ikkinchi narsani qoshmoqchi bolsa unda koproq kod yozish kere boladi
+
+har doim lose copiling maqul boladi
+
+kod flexible bolish uchun SOLID, Abstraction, Polimarfith, Inthertence, Encapsulation - hamma narsani bir birilan ishlatimiz shunda kod flexible switchble boladi
+yokida register & login larni abstraction qilib qoysak boladi login qilayotgan paytda turlari boladi ushalardan birini tanlab qila veradi
+
+Abstraction - savollar (abstraction nama ozi, abstraction ga qanaqib erishamiz, abstraction da nma foydalari bor)
+
+abstraction nama ozi - malhumlik ikki hil turi bor - lose compilling va type
+abstraction ga qanaqib erishamiz - dasturlashda c# da abstract class orqali abstraction ga erishsa boladi kegin Interface orqali abstraction ga erishamiz
+abstraction da nma foydalari bor
+
+```
+public void Do1() {
+	Console.WriteLine("Abstraction emas")
+}
+
+public vertual void Do2() {
+	Console.WriteLine("50 / 50 abstraction")
+}
+
+public abstract Do3(); // 100% abstraction tushunki body yo'q yozish mumkin emas
+```
+
+Abstract class - ozi 100% abstraction emas
+Interface - 100% abstraction hisoblanadi. interface da body bomidi
+
+
+Question: abstract class vs interface - farqi nmada
+
+interface - bu 100% abstraction abstract class esa 100% abstraction emas, 
+interface da constructor yo'q lekin abstract class da constructor bor
+interface bu class emas bu maltuple inthertance, abstract class bu class
+interface - bitta class birnechta interface dan voris olishi mumkin, interface ozi boshqa interface dan voris olishi mumkin (eng katta parant interface bu "IEnumerable")
+
+
+================================================================================================
+24. Interface ----------------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+25. Design pattern vs Design principle ---------------------------------------------------------
+================================================================================================
+
+==========================================================================================================================================================
+Design pattern - типовое, проверенное решение конкретной повторяющейся проблемы в проектировании. Оно говорит, как именно сделать в определённой ситуации.
+==========================================================================================================================================================
+
+GoF = Gang of Four («Банда четырёх»). 
+
+Это четыре автора книги «Design Patterns: Elements of Reusable Object-Oriented Software» (1994): Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
+
+Они собрали и описали 23 классических паттерна проектирования. Эта книга стала основой темы, поэтому такие паттерны называют «паттернами GoF».
+
+==========================================================================================================================================================
+Три категории: -------------------------------------------------------------------------------------------------------------------------------------------
+==========================================================================================================================================================
+
+Creational - Порождающие: отвечают за создание объектов.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Singleton: у класса только один экземпляр на всё приложение
+Factory Method: подкласс решает, какой объект создать
+Builder: пошаговая сборка сложного объекта
+Abstract Factory: создаёт семейства связанных объектов
+Prototype: создание объекта копированием существующего
+
+
+Structural - Структурные: отвечают за композицию классов и объектов.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+dapter: делает несовместимые интерфейсы совместимыми
+Decorator: добавляет поведение объекту без наследования
+Facade: один простой интерфейс к сложной подсистеме
+Proxy: объект-заместитель, контролирует доступ к другому объекту
+Composite: объекты в древовидной структуре, одиночные и группы обрабатываются одинаково
+Bridge: разделяет абстракцию и реализацию, чтобы они менялись независимо
+Flyweight: экономит память, разделяя общие данные между множеством объектов
+
+
+Behavioral - Поведенческие: отвечают за взаимодействие и распределение обязанностей между объектами.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+Strategy: взаимозаменяемые алгоритмы
+Observer: подписчики получают уведомления об изменениях
+Command: действие оформляется как объект (можно отменять, ставить в очередь)
+State: поведение объекта меняется вместе с его состоянием
+Iterator: последовательный обход коллекции без раскрытия её структуры
+Template Method: скелет алгоритма в базовом классе, шаги переопределяются в подклассах
+Chain of Responsibility: запрос передаётся по цепочке обработчиков, пока кто-то его не обработает
+Mediator: объекты общаются через посредника, а не напрямую друг с другом
+Memento: сохраняет и восстанавливает состояние объекта, не нарушая инкапсуляцию
+Visitor: новая операция над объектами добавляется без изменения их классов
+Interpreter: описывает грамматику языка и интерпретирует предложения на нём
+
+
+==========================================================================================================================================================
+Design principle - общее правило или руководящая идея хорошего проектирования. Она говорит, как думать и чего придерживаться, но не даёт готового решения.
+==========================================================================================================================================================
+SOLID:
+S: Single Responsibility (у одна компонент причина для изменения)
+O: Open/Closed (открыт для расширения, закрыт для изменения)
+L: Liskov Substitution (наследник заменяет базовый класс без поломок)
+I: Interface Segregation (много узких интерфейсов лучше одного широкого)
+D: Dependency Inversion (зависим от абстракций, а не от реализаций)
+
+DRY: не повторяйся
+KISS: делай проще
+YAGNI: не делай того, что пока не нужно
+
+
+================================================================================================
+26. Generic ------------------------------------------------------------------------------------
+================================================================================================
+
+GENERIC В C# — ТИПЫ И ОБЪЯВЛЕНИЕ
+=================================
+
+Generic в C# объявляются через угловые скобки <T>.
+
+
+1. Generic-класс
+----------------
+public class Box<T>
+{
+    public T Value { get; set; }
+}
+
+var box = new Box<int> { Value = 5 };
+
+
+2. Generic-метод
+----------------
+public static void Swap<T>(ref T a, ref T b)
+{
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+Swap<int>(ref x, ref y); // или просто Swap(ref x, ref y)
+
+
+3. Несколько типов
+------------------
+public class Pair<TKey, TValue>
+{
+    public TKey Key { get; set; }
+    public TValue Value { get; set; }
+}
+
+
+4. Generic-интерфейс
+--------------------
+public interface IRepository<T>
+{
+    T GetById(int id);
+    void Add(T item);
+}
+
+
+5. Ограничения (where)
+----------------------
+public class Repo<T> where T : class, new()        // ссылочный тип с конструктором без параметров
+public class Calc<T> where T : struct              // значимый тип
+public class Service<T> where T : IEntity          // реализует интерфейс
+public class Handler<T> where T : BaseClass        // наследник класса
+public class Mapper<TIn, TOut> where TIn : class where TOut : new()
+public class Foo<T> where T : notnull              // не null
+public class Bar<T, U> where T : U                 // T наследует U
+
+
+6. Реальный пример
+------------------
+public class Repository<T> : IRepository<T> where T : class, IEntity
+{
+    private readonly List<T> _items = new();
+
+    public T GetById(int id) => _items.First(x => x.Id == id);
+    public void Add(T item) => _items.Add(item);
+}
+
+
+СОГЛАШЕНИЯ ПО ИМЕНАМ
+--------------------
+T для одного типа; TKey/TValue, TInput/TOutput для нескольких.
+Имя типового параметра всегда начинается с T.
+
+
+------------------------------------------------------------------------------------------------
+
+Why generic exists ?
+Because after Generic we used object collections 
+
+obect collection problem:
+1. No type safety
+2. Runtime casting error
+3. Boxing / Unboxing performance issues
+4. Hard to maintain
+
+------------------------------------------------------------------------------------------------
+
+Generic is Type parameter and his key T because Generic is 'T'ype parameter
+
+Thinks of "T" as: I don't know the type yet - user will tell me later
+
+T ni shunaqa oylaginki T ni men hozir bilmayman lekin Compile time da user menga aytadi
+
+Benefits of generics: No casting, Compile time safety, Faster, Cleaner
+
+------------------------------------------------------------------------------------------------
+
+When we work with Generic CLR creates:
+* One version for value types (like int)
+* One shared version for reference types (like string)
+
+This is why generics are **very fast**.
+
+
+================================================================================================
+27. Delegate -----------------------------------------------------------------------------------
+================================================================================================
+Delegate - bir yokida birnechta method larni reference larini ozida saqlab yuradigan ozgaruvchi.
+
+Delegate - signature (patteren) larini bir xil bo'lishi kerak, parameterlar soni/turi va return type mos kelishi kerak.
+agar delegate - signature (patteren) lari bir xil bo'lmasa unda ular uchun alohdi kod yozish kerak boladi
+
+Delegate - ozida methods larni reference saqlab yurgani uchun uni ozgaruvchi qilib ishlatsa boladi.
+
+Delegate Type:
+    Action - protsedura, void methods return emas
+    Func - methods, oxirgi uchunchi generic ni return qiladi, oxirgi generic nma bosa ushani type qaytaradi
+    Predicate - methods return bool qiladi, eng kam ishlatilinadi tushunki buni orniga Func ni ham ishlatib ketsa boladi orni bosib beradi, Func da oxirgi generic ni bool qilib ishlatsa ushanda u huddi Predicate daka ishlab beradi.
+
+Multicast: - 
+bitta delegate ga bir nechta method qoshsa yokida olib tashlasa boladi: ( += qoshadi ), ( -= olib tashlaydi )
+ular ketma-ket chaqirilinadi
+agar methods return type bolsa unda oxirgi return methods natijasi qaytaradi
+
+?.Invoke - delegate ichidagi methods chaqirib ishlatish uchun
+
+```csharp
+using System;
+
+public class Program
+{
+    static void SayHello(string name)
+    {
+        Console.WriteLine($"Hello {name}");
+    }
+    
+    static void SayBye(string name)
+    {
+        Console.WriteLine($"Bye {name}");
+    }
+
+    static int Plus(int a, int b)
+    {
+        return a + b;
+    }
+
+    static int Minus(int a, int b)
+    {
+        return a - b;
+    }
+
+    static bool IsEven(int x)
+    {
+        return x % 2 == 0;
+    }
+
+    static bool IsOdd(int x){
+        return x % 2 != 0;
+    }
+
+    public static void Main()
+    {
+        Action<string> action = SayHello;
+        action?.Invoke("World"); // Hello World   
+
+        Func<int, int, int> func = Plus;
+        var resPlus = func?.Invoke(10, 2);
+        Console.WriteLine(resPlus); // 12
+
+        Predicate<int> predicate = IsEven;
+        var preEvenOne = predicate?.Invoke(256); 
+        var preEvenTwo = predicate?.Invoke(251); 
+        
+        Console.WriteLine(preEvenOne); // true
+        Console.WriteLine(preEvenTwo); // false
+
+        // Multicast -- methods qoshish
+        // action -= SayHello;
+        action += SayBye;
+        action?.Invoke("Bye - World");
+
+        // func -= Plus;
+        func += Minus;
+        var resMinus = func?.Invoke(10, 2);
+        Console.WriteLine(resMinus);
+
+        // predicate -= IsEven;
+        predicate += IsOdd;
+        var preOddOne = predicate?.Invoke(111);
+        var preOddTwo = predicate?.Invoke(12);
+
+        Console.WriteLine(preOddOne); // true
+        Console.WriteLine(preOddTwo); // false
+    }
+}
+```
+
+================================================================================================
+28. Event & Delegate ---------------------------------------------------------------------------
+================================================================================================
+event - delegate ustidagi himoya qatlami
+event - ichida ham delegate bor, lekin class dan tashqarida unga kirish cheklangan
+event - delegate ga class dan tashqarida murojat qilishni yopib qo'yadi.
+
+Muammo event yoq bolsa
+Agar event bolmasa va delegate public bolsa, class dan tashqarida uni ozgartirish mumkin:
+- "=" bilan almashtirish (eski obunachilar ochib ketadi)
+- null qilib qoyish (hamma obunachi ochadi)
+- tashqaridan ozi chaqirib yuborish
+
+delegate - bu methods larni referance ozi bilan olib yuradi bir yokida birnecha methodslarni havolalarini.
+event - bu delegate ustidagi himoya qatlami, event ichida ham delegate bor lekin class dan tashqarida unga kirish cheklangan
+event - delegate uchun class dan tashqarida murojot qilishni yopib qoyadi agar event yoq bolsa unda delegate class dan tashqarida class ozi public bolganda class ni ozgartirsa bolardi
+
+
+================================================================================================
+29. Collection ---------------------------------------------------------------------------------
+================================================================================================
+Collections - ikki ga bolinadi object collection va generic collection larga bolinadi.
+
+using systeam.collection - object collections lar kiradi 
+using systeam.collection.generics - generic collections lar kiradi 
+
+using systeam.collection - casting (boxing/unboxing) qilish kerak boladi
+using systeam.collection.generics - casting (boxing/unboxing) shart emas
+
+Collection lar (Hierarchical tree) korinishida barcha Collectionlarni ota IEnumerable ota class ga yozilgan methods child class ga ham ishlaydi
+
+IEnumerable — da faqat GetEnumerator() digan methods ozi yozilgan boladi body yoq boladi, har bir Inhertance olgan child class ozi body implement qiladi oziga. shu sababli unda foreach ishlidi
+LINQ metodlari (Where, Select, Count(), ToList()): IEnumerable<T> ga extension method sifatida yozilgan, shuning uchun IEnumerable<T> ni qo‘llab-quvvatlaydigan barcha collectionlarda ishlaydi.
+Interface merosi: Child interface ota interfacening hamma imkoniyatini oladi va o‘zinikini qo‘shadi (IList → ICollection → IEnumerable).
+Polimorfizm: IEnumerable<int> x = new List<int>(); — List<int> ni IEnumerable<int> turida ham ishlatish mumkin.
+
+System.Collections ---------------------------------------------------
+
+======================================================================
+Collection Class
+======================================================================
+
+ArrayList - dinamik massiv, List<T> ga oxshaydi (динамический массив)
+----------------------------------------------------------------------
+Asosiy narsa: har xil tipdagi narsani bitta royxatda saqlaydi (1, "olma", true). Tip tekshirilmaydi: oqishda cast kerak, xato dastur ishlaganda chiqadi. Shu sababli List<T> yaxshiroq.
+Qanday ishlaydi: ichida object[] massiv bor, olchami ozi osadi, har xil tipni saqlaydi. Joy tugasa kattaroq (odatda 2x) massiv ochib, elementlarni kochiradi. Value type qoshilsa boxing boladi.
+Qisqa kod:
+    ArrayList list = new ArrayList { 1, "olma" };
+    list.Add(true);
+    int x = (int)list[0];
+
+
+Hashtable - key-value, Dictionary<TKey,TValue> ga oxshaydi (пары key-value)
+----------------------------------------------------------------------
+Asosiy narsa: KEY UNIQUE. key orqali value ni topadi. table["uz"]="A"; table["uz"]="B"; -> ichida faqat B qoladi (eskisi ustiga yoziladi), Add bilan qoshsang exception. Tartib yoq.
+Qanday ishlaydi: keyning GetHashCode() qiymatidan bucket indeksini hisoblaydi, shuning uchun key orqali qiymatni tez topadi. Collision bolsa boshqa bucketni sinab koradi. Ortacha O(1). Tartib kafolatlanmaydi.
+Qisqa kod:
+    Hashtable table = new Hashtable();
+    table["uz"] = "Toshkent";
+    string city = (string)table["uz"];
+
+
+SortedList - key boyicha sort bolgan key-value (отсортированные по key)
+----------------------------------------------------------------------
+Asosiy narsa: key-value, doim KEY boyicha TARTIBLANGAN. Add(2), Add(1) -> ichida 1, 2 turadi. Key unique.
+Qanday ishlaydi: key va value uchun ikkita massiv saqlaydi, qoshilgan juftliklarni key boyicha tartiblab turadi. Key orni binary search bilan topiladi, keyingi elementlar suriladi.
+Qisqa kod:
+    SortedList sl = new SortedList();
+    sl.Add(2, "ikki");
+    sl.Add(1, "bir");
+    Console.WriteLine(sl.GetByIndex(0));   // bir
+
+
+Queue - FIFO, birinchi kirgan birinchi chiqadi (очередь) (First In First Out)
+----------------------------------------------------------------------
+Asosiy narsa: NAVBAT (FIFO). A, B qoshsang avval A chiqadi. Oradan olib bolmaydi, faqat boshidan olinadi.
+Qanday ishlaydi: navbat. Enqueue qoshadi, Dequeue olib chiqadi. Ichida aylana (circular) massiv bor: head dan oladi, tail ga qoshadi, elementlar surilmaydi.
+Qisqa kod:
+    Queue q = new Queue();
+    q.Enqueue("A");
+    q.Enqueue("B");
+    Console.WriteLine(q.Dequeue()); // A
+
+
+Stack - LIFO, oxirgi kirgan birinchi chiqadi (стек) (Last In First Out)
+----------------------------------------------------------------------
+Asosiy narsa: USTMA-UST (LIFO). A, B qoshsang avval B chiqadi. Faqat eng ustidagini olish mumkin.
+Qanday ishlaydi: Push ustiga qoyadi, Pop ustidagini olib chiqadi. Ichida massiv va elementlar soni bor: Push oxiriga yozadi, Pop oxiridagini oladi.
+Qisqa kod:
+    Stack s = new Stack();
+    s.Push("A");
+    s.Push("B");
+    Console.WriteLine(s.Pop()); // B
+
+
+BitArray - bitlar massivi: 1 = true, 0 = false (массив битов)
+----------------------------------------------------------------------
+Asosiy narsa: faqat true/false lar massivi, 1 qiymat = 1 bit (xotira kam). Hammasiga bir yola AND, OR, NOT qilish mumkin.
+Qanday ishlaydi: kop bool qiymatni kam xotirada saqlaydi (1 element = 1 bit). Bitlar int[] ichida saqlanadi (1 int = 32 bit), bit amallari bilan oqiydi va yozadi.
+Qisqa kod:
+    BitArray bits = new BitArray(4); // hammasi false
+    bits[0] = true;
+    bits.Not(); // hammasini teskari qiladi
+
+
+DictionaryEntry (struct) - bitta key-value jufti (одна пара key-value)
+----------------------------------------------------------------------
+Asosiy narsa: Hashtable ni foreach qilganda keladigan bitta Key + Value juft (tipi object).
+Qanday ishlaydi: Hashtable yoki SortedList ni foreach qilganda har bir element shu tipda keladi. Key va Value (object) maydonli struct.
+Qisqa kod:
+    Hashtable ages = new Hashtable { { "Ali", 20 } };
+    foreach (DictionaryEntry e in ages)
+        Console.WriteLine($"{e.Key}: {e.Value}");
+
+
+CollectionBase - ozimizning collection uchun bazaviy class (базовый класс для своей collection)
+----------------------------------------------------------------------
+Asosiy narsa: oz collectionimiz faqat kerakli tipni qabul qilsin (masalan faqat string). Tekshiruv OnValidate da qilinadi.
+Qanday ishlaydi: abstract class, voris olib faqat bitta tipli collection qilinadi. Ichida ArrayList bor. List orqali ozgartirilganda OnInsert, OnRemove, OnValidate chaqiriladi, tipni shu yerda tekshirish mumkin.
+Qisqa kod:
+    class Names : CollectionBase
+    {
+        public void Add(string name) => List.Add(name);
+    }
+
+
+DictionaryBase - ozimizning dictionary uchun bazaviy class (базовый класс для своего dictionary)
+----------------------------------------------------------------------
+Asosiy narsa: oz dictionaryimiz faqat kerakli key va value tipini qabul qilsin. Tekshiruv OnValidate da qilinadi.
+Qanday ishlaydi: abstract class, key va value tipini ozimiz cheklaymiz. Ichida Hashtable bor. Dictionary orqali ozgartirilganda OnInsert, OnRemove, OnValidate chaqiriladi.
+Qisqa kod:
+    class Phones : DictionaryBase
+    {
+        public void Add(string name, string tel) => Dictionary.Add(name, tel);
+    }
+
+
+ReadOnlyCollectionBase - faqat oqiladigan collection uchun bazaviy class (базовый класс для collection только для чтения)
+----------------------------------------------------------------------
+Asosiy narsa: tashqaridan FAQAT OQILADI (Count, foreach), qoshib-ochirib bolmaydi. Ozgartirish faqat class ichida.
+Qanday ishlaydi: tashqaridan faqat oqish mumkin (Count va foreach), qoshish va ochirish metodlari yoq. Ichidagi InnerList (ArrayList) faqat voris classga ochiq.
+Qisqa kod:
+    class Days : ReadOnlyCollectionBase
+    {
+        public Days() => InnerList.Add("Dushanba");
+    }
+
+
+Comparer - IComparer ni realizatsiya qilgan tayyor class (готовый класс, реализующий IComparer)
+----------------------------------------------------------------------
+Asosiy narsa: ikki qiymatdan qaysi biri katta: manfiy / 0 / musbat son qaytaradi. Sort shunga tayanadi.
+Qanday ishlaydi: ikki obyektni standart usulda taqqoslaydi: string larni culture boyicha, boshqalarni IComparable.CompareTo orqali.
+Qisqa kod: int r = Comparer.Default.Compare(3, 5);   // manfiy son (3 < 5)
+
+
+======================================================================
+Collection Interface
+======================================================================
+
+IEnumerable - foreach qilishga imkon beradi (позволяет перебирать элементы через foreach)
+----------------------------------------------------------------------
+Asosiy narsa: foreach ishlashi uchun "aylanib chiqsa boladi" degan belgi. Hamma collection shuni oladi, LINQ ham shunga tayanadi.
+Qanday ishlaydi: GetEnumerator() orqali IEnumerator qaytaradi, foreach shu kursor bilan aylanadi.
+Qisqa kod:
+    IEnumerable items = new ArrayList { 1, 2, 3 };
+    foreach (object item in items) Console.WriteLine(item);
+
+
+IEnumerator - aylanib chiquvchi "kursor" (сам "курсор" перебора (MoveNext, Current, Reset))
+----------------------------------------------------------------------
+Asosiy narsa: foreach ning ichidagi kursor: MoveNext() bilan faqat OLDINGA yuradi, Current joriy element.
+Qanday ishlaydi: kursor birinchi elementdan oldin turadi. MoveNext keyingisiga otadi (false qaytarguncha), Current joriy element, Reset boshiga qaytaradi.
+Qisqa kod:
+    IEnumerator en = new ArrayList { 1, 2 }.GetEnumerator();
+    while (en.MoveNext()) Console.WriteLine(en.Current);
+
+
+ICollection - asosiy collection: Count, CopyTo, SyncRoot, IsSynchronized (базовая коллекция (Count, CopyTo, SyncRoot, IsSynchronized))
+----------------------------------------------------------------------
+Asosiy narsa: hamma collection uchun eng umumiy narsa: nechta element bor (Count) va massivga nusxalash. Qoshish/ochirish yoq (generic ICollection<T> da bor).
+Qanday ishlaydi: elementlar sonini beradi va massivga nusxalaydi. Class Count va CopyTo ni ozi realizatsiya qiladi. SyncRoot lock uchun obyekt beradi.
+Qisqa kod:
+    ICollection col = new ArrayList { 1, 2 };
+    object[] arr = new object[col.Count];
+    col.CopyTo(arr, 0);
+
+
+IList - indeks boyicha murojaat: Add, Insert, RemoveAt, IndexOf, this[int] (collection с доступом по index (Add, Insert, RemoveAt, IndexOf, this[int]))
+----------------------------------------------------------------------
+Asosiy narsa: elementlar TARTIBLI va INDEX bor: list[0]. Takrorlanishi mumkin ({1,1,1} bolaveradi), shu bilan ISet dan farq qiladi.
+Qanday ishlaydi: elementni index orqali oqish, qoshish va ochirish. Elementlar indeks tartibida saqlanadi, Insert/RemoveAt keyingi indekslarni suradi.
+Qisqa kod:
+    IList il = new ArrayList { "a", "c" };
+    il.Insert(1, "b");  // a, b, c
+    il.RemoveAt(0);     // b, c
+
+
+IDictionary - key-value: Keys, Values, Add, Remove, this[key] (пары key-value (Keys, Values, Add, Remove, this[key]))
+----------------------------------------------------------------------
+Asosiy narsa: KEY UNIQUE, value takrorlanishi mumkin. Add da key allaqachon bolsa exception.
+Qanday ishlaydi: key orqali qoshish, oqish va ochirish. Har bir keyga bitta value boglanadi. Add da key mavjud bolsa exception.
+Qisqa kod:
+    IDictionary d = new Hashtable();
+    d.Add("id", 7);
+    d.Remove("id");
+
+
+IDictionaryEnumerator - IDictionary ni aylanib chiqish: Key, Value, Entry (перебор (итерация) IDictionary (Key, Value, Entry))
+----------------------------------------------------------------------
+Asosiy narsa: dictionary ni aylanganda har qadamda Key va Value ni alohida beradi.
+Qanday ishlaydi: IEnumerator ning key-value uchun varianti. MoveNext dan keyin Key, Value yoki Entry orqali joriy juft olinadi.
+Qisqa kod:
+    Hashtable h = new Hashtable { { "a", 1 } };
+    IDictionaryEnumerator de = h.GetEnumerator();
+    while (de.MoveNext())
+        Console.WriteLine($"{de.Key}: {de.Value}");
+
+
+IComparer - ikki obyektni taqqoslash: Compare (сравнивает два object (Compare))
+----------------------------------------------------------------------
+Asosiy narsa: Sort qoidasini ozimiz yozamiz (masalan kattadan kichikka tartiblash).
+Qanday ishlaydi: Sort uchun ozimizning tartib qoidamizni beradi. Compare manfiy (a < b), 0 (teng) yoki musbat (a > b) qaytaradi.
+Qisqa kod:
+    class Reverse : IComparer
+    {
+        public int Compare(object a, object b) => Comparer.Default.Compare(b, a);
+    }
+    // list.Sort(new Reverse());
+
+
+IEqualityComparer - tenglik va hash: Equals, GetHashCode (сравнивает на равенство и на хеш (Equals, GetHashCode))
+----------------------------------------------------------------------
+Asosiy narsa: "teng" degani nima ekanini ozimiz belgilaymiz (masalan "Ali" va "ALI" teng sanalsin).
+Qanday ishlaydi: Hashtable keylarni qanday solishtirishini belgilaydi. Avval GetHashCode bucketni topadi, keyin Equals tenglikni tasdiqlaydi.
+Qisqa kod:
+    Hashtable t = new Hashtable(StringComparer.OrdinalIgnoreCase);
+    t["Ali"] = 1;
+    Console.WriteLine(t["ALI"]); // 1
+
+
+IStructuralComparable - tarkibi boyicha taqqoslash (massiv, tuple) (структурное сравнение (массив, кортежи))
+----------------------------------------------------------------------
+Asosiy narsa: massivni reference boyicha emas, ICHIDAGI ELEMENTLAR boyicha taqqoslaydi: {1,2} < {1,3}.
+Qanday ishlaydi: elementlarni boshidan ketma-ket solishtirib, qaysi biri kattaligini aytadi; birinchi farq natijani belgilaydi. Massiv uzunligi teng bolishi shart.
+Qisqa kod:
+    IStructuralComparable a = new[] { 1, 2 };
+    int r = a.CompareTo(new[] { 1, 3 }, Comparer.Default);   // -1
+
+
+IStructuralEquatable - tarkibi boyicha tenglik (massiv, tuple) (структурное равенство (массив, кортежи))
+----------------------------------------------------------------------
+Asosiy narsa: new[]{1,2} == new[]{1,2} oddiy holda false (reference boshqa). Shu interface bilan ichidagilar boyicha True chiqadi.
+Qanday ishlaydi: reference emas, ichidagi elementlar tengligini tekshiradi. Har bir juft elementni berilgan comparer bilan solishtiradi.
+Qisqa kod:
+    IStructuralEquatable x = new[] { 1, 2 };
+    bool eq = x.Equals(new[] { 1, 2 }, StructuralComparisons.StructuralEqualityComparer);   // True
+
+
+
+System.Collections.Generic -------------------------------------------
+======================================================================
+Collection Class
+======================================================================
+
+List<T> - dinamik massiv, faqat bitta tip (динамический список)
+----------------------------------------------------------------------
+Asosiy narsa: bitta tipli, TARTIBLI, TAKRORLANISHI MUMKIN royxat ({1,1,2} bolaveradi). Index bilan oqish tez, boshiga/ortaga qoshish sekin.
+Qanday ishlaydi: ichida T[] massiv, olchami ozi osadi, cast kerak emas. Joy tugasa (capacity) 2x kattalikda yangi massiv ochib, elementlarni kochiradi.
+
+Big-O: 
+    read - O(1) - tez
+    add / addlast - ortacha O(1) - tez; faqat massiv kengayganda O(n) (capacity oldindan beriladi, har safar tugaganda ikki baravar oshadi, kochirish vaqt oladi)
+    insert / addfirst - O(n) - sekin (keyingi elementlar suriladi)
+
+Qisqa kod:
+    List<int> list = new List<int> { 1, 2 };
+    list.Add(3);
+    int x = list[0];
+
+
+Dictionary<TKey,TValue> - key-value jadvali (словарь, хеш-таблица)
+----------------------------------------------------------------------
+Asosiy narsa: KEY UNIQUE. Add("uz") ni ikkinchi marta qilsang exception; d["uz"]="B" desang eskisi ustiga yoziladi. TryGetValue bilan xavfsiz oqiladi.
+Qanday ishlaydi: hash orqali bucket topadi, key orqali qiymatni tez topadi. Collision elementlari zanjir qilib boglanadi. Key takrorlanmaydi. Ortacha O(1).
+Qisqa kod:
+    var capitals = new Dictionary<string, string>();
+    capitals["uz"] = "Toshkent";
+    if (capitals.TryGetValue("uz", out string city)) Console.WriteLine(city); // Toshkent
+
+
+HashSet<T> - takrorlanmaydigan elementlar toplami (множество уникальных элементов)
+----------------------------------------------------------------------
+Asosiy narsa: FAQAT UNIQUE. {1,2} ga yana 2 qoshsang qoshilmaydi, Add false qaytaradi. Tartib kafolatlanmaydi, Contains juda tez.
+Qanday ishlaydi: bir xil elementni ikkinchi marta qoshmaydi, tez qidiradi. Dictionary kabi hash jadval, faqat value yoq.
+Qisqa kod:
+    var set = new HashSet<int> { 1, 2 };
+    bool added = set.Add(2);            // False
+    Console.WriteLine(set.Contains(1)); // True
+
+
+SortedSet<T> - sort bolgan unikal toplam (отсортированное множество)
+----------------------------------------------------------------------
+Asosiy narsa: UNIQUE + doim TARTIBLANGAN. 5, 1, 3, 1 qoshsang ichida 1, 3, 5 turadi.
+Qanday ishlaydi: unikal elementlarni tartiblab saqlaydi. Balanslangan daraxt (red-black tree) asosida; Add, Remove, Contains O(log n).
+Qisqa kod:
+    var ss = new SortedSet<int> { 5, 1, 3, 1 };
+    Console.WriteLine(string.Join(",", ss)); // 1,3,5
+    Console.WriteLine(ss.Min);               // 1
+
+
+SortedDictionary<TKey,TValue> - key boyicha sort bolgan dictionary, daraxt asosida (словарь, отсортированный по ключу, на дереве)
+----------------------------------------------------------------------
+Asosiy narsa: Dictionary, lekin KEY boyicha TARTIBLANGAN (daraxt asosida). Dictionary dan sal sekinroq (O(log n)).
+Qanday ishlaydi: juftliklarni key boyicha tartiblaydi, qoshish va ochirish tez. Red-black tree asosida, O(log n).
+Qisqa kod:
+    var sd = new SortedDictionary<int, string>();
+    sd.Add(2, "ikki");
+    sd.Add(1, "bir");
+    foreach (var p in sd) Console.WriteLine(p.Value); // bir, ikki
+
+
+SortedList<TKey,TValue> - sort bolgan juftliklar, massiv asosida (отсортированный список пар, на массивах)
+----------------------------------------------------------------------
+Asosiy narsa: SortedDictionary bilan bir xil g'oya, lekin massiv asosida: xotira kam, index bor, lekin qoshish/ochirish sekin (O(n)).
+Qanday ishlaydi: SortedDictionary ga oxshaydi, kam xotira oladi, index bor. Ichida ikkita tartiblangan massiv; qidirish O(log n), qoshish va ochirish O(n).
+Qisqa kod:
+    var sl = new SortedList<int, string> { { 2, "ikki" }, { 1, "bir" } };
+    Console.WriteLine(sl.Values[0]); // bir
+
+
+Queue<T> - FIFO, birinchi kirgan birinchi chiqadi (очередь) - FIFO (First In First Out)
+----------------------------------------------------------------------
+Asosiy narsa: NAVBAT (FIFO). A, B qoshsang avval A chiqadi. Faqat boshidan olinadi.
+Qanday ishlaydi: Enqueue qoshadi, Dequeue olib chiqadi. Ichida circular T[] massiv, head va tail indekslari bilan.
+Qisqa kod:
+    var q = new Queue<string>();
+    q.Enqueue("A");
+    q.Enqueue("B");
+    Console.WriteLine(q.Dequeue()); // A
+
+Queue<T> (FIFO - Navbat) Methods:
+    Enqueue(item) — navbatning oxiriga element qo‘shadi.
+    Dequeue() — navbatning boshidan elementni oladi va o‘chiradi.
+    TryDequeue(out item) — boshidan xavfsiz oladi (xato bermaydi, bool qaytaradi).
+    Peek() — navbatning boshidagi elementni o‘chirmasdan qaytaradi.
+    TryPeek(out item) — boshidagi elementni xavfsiz ko‘radi (bool).
+    Clear() — barcha elementlarni o‘chiradi.
+    Contains(item) — element bor-yo‘qligini tekshiradi (bool).
+    Count — elementlar sonini qaytaradi.
+    ToArray() — elementlarni navbat tartibida massivga ko‘chiradi.
+    TrimExcess() — ortiqcha sig‘imni kamaytiradi.
+    EnsureCapacity(capacity) — ichki massiv sig‘imini oldindan kengaytiradi.
+
+
+Stack<T> - LIFO, oxirgi kirgan birinchi chiqadi (стек) - LIFO (Last In First Out)
+----------------------------------------------------------------------
+Asosiy narsa: USTMA-UST (LIFO). A, B qoshsang avval B chiqadi. Faqat eng ustidagini olish mumkin.
+Qanday ishlaydi: Push ustiga qoyadi, Pop ustidagini olib chiqadi. Ichida T[] massiv, Push va Pop oxirida ishlaydi.
+Qisqa kod:
+    var s = new Stack<string>();
+    s.Push("A");
+    s.Push("B");
+    Console.WriteLine(s.Pop()); // B
+
+Stack<T> (LIFO - Stek) Methods:
+    Push(item) — stekning eng ustiga element qo‘shadi.
+    Pop() — stekning eng ustidan elementni oladi va o‘chiradi.
+    TryPop(out item) — eng ustidan xavfsiz oladi (xato bermaydi, bool qaytaradi).
+    Peek() — stekning eng ustidagi elementni o‘chirmasdan qaytaradi.
+    TryPeek(out item) — eng ustidagi elementni xavfsiz ko‘radi (bool).
+    Clear() — barcha elementlarni o‘chiradi.
+    Contains(item) — element bor-yo‘qligini tekshiradi (bool).
+    Count — elementlar sonini qaytaradi.
+    ToArray() — elementlarni eng ustidan boshlab massivga ko‘chiradi.
+    TrimExcess() — ortiqcha sig‘imni kamaytiradi.
+    EnsureCapacity(capacity) — ichki massiv sig‘imini oldindan kengaytiradi.
+
+
+LinkedList<T> - chain ga oxshaydi, ozidan bitta oldingi va bitta keyingini esida saqlaydi (add qilish uchun yaxshi) - (двусвязный список (начало и конец))
+----------------------------------------------------------------------
+Asosiy narsa: ZANJIR: har element oldingi va keyingisini biladi. Boshiga/oxiriga/oraga qoshish tez, lekin index yoq va qidirish sekin (O(n)).
+Qanday ishlaydi: boshiga, oxiriga va node yoniga tez qoshadi. Index yoq. Har element qoshilganda xotirada Heap da alohida LinkedListNode<T> (zanjir / chain) obyekt yaratiladi.
+    Har bir zanjir ozida 3 ta narsa saqlaydi:
+        Value    - biz qoshgan malumot
+        Next     - undan keyingi malumot
+        Previous - undan oldingi malumot
+    LinkedList<T> ozi esa faqat First va Last zanjir (chain) malumotlarini biladi.
+
+Big-O:
+    read - O(n) - sekin (index yoq, node qidirish kerak)
+    add / addlast - O(1) - tez
+    insert / addfirst - O(1) - tez (node malum bolsa insert O(1), node qidirish O(n))
+
+Qisqa kod:
+    var ll = new LinkedList<int>();
+    ll.AddLast(2);
+    ll.AddFirst(1);   // 1, 2
+    ll.AddLast(3);    // 1, 2, 3
+
+
+LinkedListNode<T> - LinkedList ning bitta tuguni, qiymati hisoblanadi (узел LinkedList<T>)
+----------------------------------------------------------------------
+Asosiy narsa: zanjirning bitta halqasi: Value, Next, Previous.
+Qanday ishlaydi: Value, Next, Previous orqali qoshni elementlarga otadi. Oz List iga havola ham saqlaydi.
+Qisqa kod:
+    var ll = new LinkedList<int>(new[] { 1, 3 });
+    LinkedListNode<int> node = ll.First;
+    ll.AddAfter(node, 2);               // 1, 2, 3
+    Console.WriteLine(node.Next.Value); // 2
+
+
+PriorityQueue<TElement,TPriority> - ustuvorlikli navbat, .NET 6+ (очередь с приоритетом)
+----------------------------------------------------------------------
+Asosiy narsa: FIFO EMAS: eng kichik priority raqamli element birinchi chiqadi, qoshilish tartibi ahamiyatsiz. Priority bir xil bolsa tartib kafolatlanmaydi.
+Qanday ishlaydi: priority qiymati eng kichik element birinchi chiqadi. Massivdagi min-heap (4 tarmoqli); Enqueue va Dequeue O(log n).
+Qisqa kod:
+    var pq = new PriorityQueue<string, int>();
+    pq.Enqueue("oddiy", 5);
+    pq.Enqueue("shoshilinch", 1);
+    Console.WriteLine(pq.Dequeue()); // shoshilinch
+
+
+KeyValuePair<TKey,TValue> (struct) - bitta key-value jufti (одна пара ключ-значение)
+----------------------------------------------------------------------
+Asosiy narsa: Dictionary ni foreach qilganda keladigan bitta Key + Value juft, faqat oqiladi.
+Qanday ishlaydi: Dictionary ni foreach qilganda har bir element shu tipda keladi. Key va Value faqat oqiladigan struct.
+Qisqa kod:
+    var ages = new Dictionary<string, int> { { "Ali", 20 } };
+    foreach (KeyValuePair<string, int> p in ages) Console.WriteLine($"{p.Key}: {p.Value}");
+
+
+Comparer<T> - IComparer<T> ning tayyor realizatsiyasi (готовая реализация IComparer<T>)
+----------------------------------------------------------------------
+Asosiy narsa: T tipidagi ikki qiymatdan qaysi biri katta: manfiy / 0 / musbat son. Create bilan oz qoidamizni yasash mumkin.
+Qanday ishlaydi: Default T ning IComparable<T> realizatsiyasidan foydalanib standart taqqoslaydi, yoki Create orqali oz qoidamizni beradi.
+Qisqa kod:
+    int r = Comparer<int>.Default.Compare(3, 5); // manfiy son
+    var desc = Comparer<int>.Create((a, b) => b.CompareTo(a));
+
+
+EqualityComparer<T> - IEqualityComparer<T> ning tayyor realizatsiyasi (готовая реализация IEqualityComparer<T>)
+----------------------------------------------------------------------
+Asosiy narsa: T tipidagi ikki qiymat teng yoki yoqligini va hash kodini standart usulda beradi.
+Qanday ishlaydi: ikki qiymat tengligini va hash kodini standart usulda beradi. Default IEquatable<T> bolsa shuni, bolmasa object.Equals ni ishlatadi.
+Qisqa kod: bool eq = EqualityComparer<string>.Default.Equals("a", "a"); // True
+
+======================================================================
+Collection Interface
+======================================================================
+
+IEnumerable<T> - tip xavfsiz foreach (перебор через foreach, типобезопасно)
+----------------------------------------------------------------------
+Asosiy narsa: foreach + LINQ (Where, Select, Count...) shunga tayanadi. Faqat oqib aylanadi, qoshib-ochirib bolmaydi.
+Qanday ishlaydi: GetEnumerator() orqali IEnumerator<T> qaytaradi, elementlar T tipida keladi.
+Qisqa kod:
+    IEnumerable<int> items = new List<int> { 1, 2, 3 };
+    foreach (int item in items) Console.WriteLine(item);
+
+
+IEnumerator<T> - T tipli "kursor" (курсор перебора с типом T)
+----------------------------------------------------------------------
+Asosiy narsa: T tipli kursor: MoveNext() bilan faqat OLDINGA yuradi, Current T tipida.
+Qanday ishlaydi: MoveNext keyingisiga otadi, Current T tipida qaytadi, oxirida Dispose chaqiriladi.
+Qisqa kod:
+    using IEnumerator<int> en = new List<int> { 1, 2 }.GetEnumerator();
+    while (en.MoveNext()) Console.WriteLine(en.Current);
+
+
+ICollection<T> - asosiy collection: Count, Add, Remove, Contains, Clear, CopyTo (базовая коллекция)
+----------------------------------------------------------------------
+Asosiy narsa: ozgaruvchan collectionlarning umumiy asosi: Add, Remove, Contains, Count. List ham, HashSet ham, Dictionary ham shuni oladi.
+Qanday ishlaydi: element qoshish, ochirish, qidirish va sanash. Har class Add, Remove, Contains ni oz tuzilmasiga qarab bajaradi.
+Qisqa kod:
+    ICollection<int> col = new List<int> { 1, 2 };
+    col.Add(3);
+    col.Remove(1);
+    Console.WriteLine(col.Count); // 2
+
+
+IList<T> - index boyicha murojaat: this[int], Insert, RemoveAt, IndexOf (доступ по индексу)
+----------------------------------------------------------------------
+Asosiy narsa: elementlar TARTIBLI va INDEX bor: list[0]. Takrorlanishi mumkin ({1,1,1}), shu bilan ISet<T> dan farq qiladi.
+Qanday ishlaydi: ICollection<T> ustiga indeks amallarini qoshadi: elementni index orqali oqish, qoshish va ochirish.
+Qisqa kod:
+    IList<string> il = new List<string> { "a", "c" };
+    il.Insert(1, "b"); // a, b, c
+    il.RemoveAt(0);    // b, c
+
+
+IDictionary<TKey,TValue> - Keys, Values, TryGetValue, ContainsKey (словарь)
+----------------------------------------------------------------------
+Asosiy narsa: KEY UNIQUE, value takrorlanishi mumkin. Add da key bolsa exception; TryGetValue bilan xavfsiz oqish.
+Qanday ishlaydi: key orqali qoshish, oqish va ochirish. TryGetValue key topilsa true va value beradi, exception otmaydi.
+Qisqa kod:
+    IDictionary<string, int> d = new Dictionary<string, int>();
+    d.Add("id", 7);
+    Console.WriteLine(d.ContainsKey("id")); // True
+
+
+ISet<T> - toplam amallari: UnionWith, IntersectWith, ExceptWith, IsSubsetOf (операции множеств)
+----------------------------------------------------------------------
+Asosiy narsa: FAQAT UNIQUE saqlaydi. 0..9 sonlar bor bolsa, yana 5 ni yoki 0..9 ni qayta qoshsang qoshilmaydi (Add false qaytaradi). 
+Ustiga toplam amallari: UnionWith (birlashtirish), IntersectWith (umumiysi), ExceptWith (ayirish), IsSubsetOf. 
+Misol: HashSet, SortedSet.
+
+Qanday ishlaydi: toplamlarni birlashtiradi, kesadi, ayiradi va solishtiradi. Bu amallar mavjud setning ozini ozgartiradi.
+Qisqa kod:
+    ISet<int> a = new HashSet<int> { 1, 2, 3 };
+    a.IntersectWith(new[] { 2, 3, 4 }); // 2, 3
+
+
+IReadOnlyCollection<T> - faqat oqish: Count (только чтение)
+----------------------------------------------------------------------
+Asosiy narsa: OZGARTIRIB BOLMAYDI (faqat Count va foreach). Lekin asl list ozgarsa, korinish ham ozgaradi.
+Qanday ishlaydi: sonini bilish va foreach qilish mumkin, boshqa ozgartirish yoq. Asl obyekt baribir ozgarishi mumkin.
+Qisqa kod:
+    IReadOnlyCollection<int> rc = new List<int> { 1, 2 };
+    Console.WriteLine(rc.Count); // 2
+
+
+IReadOnlyList<T> - faqat oqish, index bilan (только чтение с индексом)
+----------------------------------------------------------------------
+Asosiy narsa: faqat oqish, lekin index bilan olish mumkin: list[1]. Qoshish/ochirish yoq.
+Qanday ishlaydi: index orqali oqiydi, ozgartirib bolmaydi (indeksning faqat get qismi bor).
+Qisqa kod:
+    IReadOnlyList<string> rl = new List<string> { "a", "b" };
+    Console.WriteLine(rl[1]); // b
+
+
+IReadOnlyDictionary<TKey,TValue> - faqat oqiladigan dictionary (словарь только для чтения)
+----------------------------------------------------------------------
+Asosiy narsa: faqat oqish: key orqali qiymatni olish mumkin, qoshish/ochirish yoq. Key unique.
+Qanday ishlaydi: key orqali oqiydi, qoshish va ochirish yoq. Faqat oqish metodlari ochiq (ContainsKey, TryGetValue).
+Qisqa kod:
+    IReadOnlyDictionary<string, int> rd =
+        new Dictionary<string, int> { { "a", 1 } };
+    Console.WriteLine(rd["a"]); // 1
+
+
+IReadOnlySet<T> - faqat oqiladigan toplam, .NET 5+ (множество только для чтения)
+----------------------------------------------------------------------
+Asosiy narsa: unique toplam, lekin faqat oqish: Contains, IsSubsetOf bor, Add/Remove yoq.
+Qanday ishlaydi: Contains, IsSubsetOf kabi tekshiruvlar va toplamlarni solishtirish bor, set ozgarmaydi.
+Qisqa kod:
+    IReadOnlySet<int> rs = new HashSet<int> { 1, 2 };
+    Console.WriteLine(rs.Contains(2)); // True
+
+
+IComparer<T> - T tipli ikki obyektni taqqoslash: Compare (сравнение двух объектов типа T)
+----------------------------------------------------------------------
+Asosiy narsa: T tipidagi qiymatlar uchun Sort qoidasini ozimiz yozamiz.
+Qanday ishlaydi: Sort uchun ozimizning tartib qoidamizni beradi. Sort elementlar juftini Compare ga beradi, natijaga qarab joylaydi.
+Qisqa kod:
+    class Reverse : IComparer<int>
+    {
+        public int Compare(int a, int b) => b.CompareTo(a);
+    }
+    // list.Sort(new Reverse());
+
+
+IEqualityComparer<T> - T uchun tenglik va hash: Equals, GetHashCode (равенство и хеш для T)
+----------------------------------------------------------------------
+Asosiy narsa: T uchun "teng" degani nima ekanini ozimiz belgilaymiz (Dictionary va HashSet shuni ishlatadi). Teng obyektlarning hash i bir xil bolishi shart.
+Qanday ishlaydi: Dictionary va HashSet qanday solishtirishini belgilaydi. GetHashCode bilan bucket, Equals bilan aniq moslik topiladi. Teng obyektlar hash i bir xil bolishi shart.
+Qisqa kod:
+    var d = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+    d["Ali"] = 1;
+    Console.WriteLine(d["ALI"]); // 1
+
+
+IAsyncEnumerable<T> - asinxron aylanib chiqish, C# 8+ (асинхронный перебор)
+----------------------------------------------------------------------
+Asosiy narsa: ma'lumot KELISHINI KUTIB aylanadi: await foreach. Masalan internet yoki DB dan bolib-bolib keladigan malumot, thread bloklanmaydi.
+Qanday ishlaydi: elementlar tayyor bolishi bilan await foreach orqali olinadi, threadni bloklamasdan kutadi.
+Qisqa kod:
+    async IAsyncEnumerable<int> GetAsync()
+    {
+        await Task.Delay(100);
+        yield return 1;
+    }
+    await foreach (int n in GetAsync()) Console.WriteLine(n);
+
+
+IAsyncEnumerator<T> - asinxron "kursor" (асинхронный курсор перебора)
+----------------------------------------------------------------------
+Asosiy narsa: asinxron kursor: MoveNextAsync() keyingisini kutadi, Current joriy element.
+Qanday ishlaydi: MoveNextAsync (ValueTask<bool>) keyingisiga otadi, Current joriy element, oxirida DisposeAsync.
+Qisqa kod:
+    // GetAsync() - IAsyncEnumerable<T> misolidagi metod
+    await using IAsyncEnumerator<int> en = GetAsync().GetAsyncEnumerator();
+    while (await en.MoveNextAsync()) Console.WriteLine(en.Current);
+
+================================================================================================
+30. null-coalescing operator & null-conditional operator
+================================================================================================
+??: если слева null, берётся правая сторона
+?.: если слева null, ничего не выполняется
+
+================================================================================================
+31. Linq / Lambada / Anonim methods ------------------------------------------------------------
+================================================================================================
+
+Linq - 
+Lambada - 
+Anonim Methods - 
+
+================================================================================================
+32. ASP.NET core WEB API => API ----------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+33. File lar bilan ishlash 1 qism (PART - 1) ---------------------------------------------------
+================================================================================================
+
+================================================================================================
+33. File lar bilan ishlash 2 qism (PART - 2) ---------------------------------------------------
+================================================================================================
+
+================================================================================================
+34. try catch finally exceptions ---------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+35. Asynhron coding ----------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+36. ORM ----------------------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+37. Telegram BOT -------------------------------------------------------------------------------
+================================================================================================

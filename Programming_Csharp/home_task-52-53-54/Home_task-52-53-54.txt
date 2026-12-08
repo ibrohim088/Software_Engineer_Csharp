@@ -1,0 +1,19 @@
+https://github.com/AkobirAbduvaxobov/Univer_25_411.git - готорвый proto для того чтобы сравнить работу
+
+
+birinchi bolib 
+
+1. Новый решение (Blank Solution) - dip ochamiz birinchi bolib
+2. PC da project ichida src digan folder yaratamiz
+3. kegin project ichida ham src digan folder yaratamiz
+4. src ichida  создать проэкт qilib qilamiz
+5. создать новый проэкт да shuni tanlaymiz (Веб-API ASP.NET Core (Майкрософт)) - (https://keep.google.com/#NOTE/1jF1faEs_Qy2b8ONyfoejuM8ngK3vX1MtwOywAtJhK47VQ4jeBSxw1j70MkOD)
+6. потом для того чтобы работать через UI надо усторовить Swashbuckle.AspNetCore.SwaggerUI
+7. потом внутри Program.cs надо написать вот это
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+        app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "v1")); - надо проста добавить это
+    }
+8. для того чтобы он открывалься автоматически надо настроить этот файл Properties/launchSettings.json
+внутри него надо передать эти поля ("launchBrowser": false ---> true, "launchUrl": "swagger" --> надо целиком добавить после "launchBrowser")

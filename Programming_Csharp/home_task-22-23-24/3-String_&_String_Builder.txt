@@ -1,0 +1,128 @@
+```
+nma uchun bundan hotirada saqlanishi bog'liq string hotirada Heap da turadi lekin ozi Referance type ga kiradi hotirada joylashuvi Value type daka
+string builder esa hotirada Heap da turadi ozini Referance type va oz joyida turadi hotirada 
+
+string da agar qandaydir qiymatni hotirada saqlaydigan bolsa unda u toridan tori ozgarmaydi string da eski joyni ozgartirish orniga yangi joy ochiladi kegin usha joyda qiymat yoziladi eski joy va eski qiymatura vera oz joyini saqlab
+string builder da esa yangi qiymat hotirada eski qiymat orniga yani eski qiymat hotirada turgan joyga yangi qiymat yoziladi
+
+string va string builder ikkilasi ham Heap hotirada turadi faqat string yangi qiymat uchun yangi manzil ochadi, string builder esa yangi qiymat uchun eski joyga bor joyga yozadi
+
+string - immutable
+string builder - mutable 
+
+Ikkilasi ham Referance data type turiga kiradi
+Stack ichida link manzil turadi object (qiymat) ozi esa Heap da turadi
+```
+
+QISQACHA ---------------------------------------------------------------------------------------
+    STRING VA STRINGBUILDER
+
+    UMUMIY
+    - Ikkalasi ham Reference type.
+    - Stack da havola (64-bitda 8 bayt), Heap da ob'ektning o'zi.
+
+    STRING: IMMUTABLE
+    - Ob'ekt ichidagi qiymat o'zgarmaydi.
+    - O'zgartirilsa: Heap da yangi ob'ekt yaratiladi, havola unga yo'naltiriladi.
+    - Eski ob'ektni Garbage Collector keyinroq o'chiradi.
+    - Bufer yo'q, hajmi qat'iy.
+
+    STRINGBUILDER: MUTABLE
+    - Heap da ob'ekt, ichida bufer (zaxira joy) bor.
+    - Append: o'sha ob'ektning bo'sh joyiga yoziladi, yangi ob'ekt yaratilmaydi.
+    - Joy yetmasa, bufer o'zi kengayadi.
+
+    QACHON NIMA
+    - Kam o'zgarsa: string.
+    - Siklda ko'p o'zgarsa: StringBuilder.
+
+    HAVOLA
+    - 64 bit = 8 bayt, hex ko'rinishida 16 xona (0x000001F4A3B2C1D0).
+    - Real manzilda odatda ~48 bit ishlatiladi, lekin 8 bayt ajratiladi.
+    - C# da manzilni ko'rmaysiz va o'zgartira olmaysiz.
+    - GC ob'ektni siljitsa, havolani o'zi yangilaydi.
+------------------------------------------------------------------------------------------------
+
+
+BATAFSIL ---------------------------------------------------------------------------------------
+================================================================================================
+string - immutable:
+================================================================================================
+    String qiymati (object) Heap da yaratilgandan keyin uning qiymatini ozgartirib bolmaydi.
+    Qiymatni ozgartirish kere bosa Heap da yangi joy ochiladi yangi qiymat osha joyga yoziladi ozgaruvchi esa yangi manzilga yonaltiriladi.
+    Eski object oz joyida va oz qiymati bilan qoladi, lekin unga hech qanday havola yonaltirilmagan bosa uni Garbage Collector keyinroq ozi ochiradi.
+    Kop marta ozgartirsak, har safar yangi object yaratiladi. Bu xotira va vaqtni kop sarflaydi.
+
+BUFER ---------------------------------------------------------------------------------
+    |---------------|            |--------------------------------------------------------|
+    | STAK          |            | Heap                                                   |
+    |---------------|            | Eski string - Havolalar siz Garbage Collector kutmoqda |
+    |               |            | s | a | l | o | m |                                    |
+    |       s       |            |--------------------------------------------------------|
+    |---------------|            | Yangi string - s yonaltirilgan                         |
+    |               |            |--------------------------------------------------------| 
+    | havola 8 bayt |            | s | a | l | o | m | _ | d | u | n | y | o |            |
+    |---------------|            |--------------------------------------------------------|
+
+    Sxemada bir nechta narsa korinadi:
+    • string da bufer va bosh katakchalar yoq. 
+    • Object ichida aynan string da belgilar soniga teng joy bor, hajmi qatdiy.
+    • Yaratilgan object ichidagi belgilarni ozgartirib bolmaydi immutable.
+    • O’zgartirishda Heap da yangi ob’ekt yaratiladi va Stack dagi s shu yangi ob’ektga yo’naltiriladi.
+    • Eski ob’ekt Heap da havolasiz qoladi va Garbage Collector uni keyinroq o’chiradi.
+
+================================================================================================
+string builder - mutable
+================================================================================================
+    StringBuilder object Heap da turadi va ichida bufer (belgilar uchun zaxira joy) bor.
+    Yangi qiymat qo’shilganda yoki ozgartirilganda, o’sha mavjud ob’ektning o’zi o’zgaradi, yangi ob’ekt yaratilmaydi.
+    Bufer to’lib qolsa, StringBuilder ozi qo’shimcha joy ajratadi, lekin bu har bir o’zgarishda emas, faqat joy yetmaganda bo’ladi.
+
+
+    BUFER ----------------------------------------------------------------------------
+
+    |---------------|            |---------------------------------------------------|
+    |STAK           |            | Heap         String Builder                       |
+    |---------------| ---------> |              bufer (belgilar uchu joy)            |
+    |       sb      |            |---------------------------------------------------|
+    |---------------|            |---------------------------------------------------|
+    | havola 8 bayt |            | s | a | l | o | m | _ | _ | _ | _ | _ | _ | _ | _ |
+    |---------------|            |---------------------------------------------------|
+
+    Sxemada bir nechta narsa korinadi:
+    • Stack da faqat sb havolasi turadi (8 bayt).
+    • Heap da StringBuilder object turadi va uning ichida bufer bor.
+    • Bufer belgilar uchun ajratilgan joy. Yashil katakchalar band (salom), kulrang katakchalar hali bosh.
+    • Append qilinsa, yangi belgilar bosh katakchalarga yoziladi va yangi object yaratilmaydi.
+    • Bosh joy tugasa, StringBuilder buferni kengaytiradi.
+
+    Sxemadagi 16 ta katakcha standart boshlang’ich capacity (16) ga mos.
+    Real qiymat new StringBuilder("salom") yaratilgan usulga qarab farq qilishi mumkin.
+------------------------------------------------------------------------------------------------
+
+
+
+Havola hajmi va xonalar soni -------------------------------------------------------------------
+    ====================================
+    Havola manzil hajmi:
+    ====================================
+    — 64-bitli dasturda hozirgi standart boyicha havola hajmi (8 bayt) dan tashkil topgan boladi (64 bit) boladi
+    — Bu string, StringBuilder, List<T> yoki boshqa har qanday reference type uchun bir xil. 
+    — Ob’ekt qanchalik katta bo’lishidan qat’i nazar, havolaning o’zi doim 8 (yoki 4) bayt.
+
+    ====================================
+    Havola manzil necha xonali sondan tashkil topgan:
+    ====================================
+    — 8 bayt = 64 bit ga teng, 64 ta 0 va 1 dan tashkil topgan
+    — O’nlik sanoq tizimida eng katta qiymat taxminan 1,8 × 10¹⁹, ya’ni 20 xonagacha son.
+    — Amalda manzil o’nlik emas, o’n oltilik (hex) ko’rinishida yoziladi. 64 bit = 16 ta hex xona, masalan 0x000001F4A3B2C1D0.
+    — 32-bitli dasturda: 32 bit = 8 ta hex xona, o’nlikda 10 xonagacha.
+
+    ====================================
+    Dasturda manzilning hammasi ishlatilmaydi.
+    ====================================
+    Operatsion tizim va protsessor odatda 64 bitning faqat bir qismini (masalan, 48 bit) ishlatadi, 
+    lekin havola uchun baribir 8 bayt joy ajratiladi.
+    C# da havolaning aniq sonini ko’rmaysiz va uni o’zgartira olmaysiz. 
+    Garbage Collector ob’ektlarni Heap da siljitishi mumkin va havolalarni o’zi yangilaydi.
+------------------------------------------------------------------------------------------------

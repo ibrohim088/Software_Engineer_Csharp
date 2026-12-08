@@ -1,0 +1,6 @@
+lessons --> 25.26.27
+
+1. Casting: Implicit & Explicit - https://coddy.tech/learn/ru/c/fundamentals/type_casting_part_1
+2. Value type & Reference type
+3. String & String Builder
+4. List & Array

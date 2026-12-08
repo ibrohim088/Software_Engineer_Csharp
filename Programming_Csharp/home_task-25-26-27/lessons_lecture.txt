@@ -1,0 +1,57 @@
+1. ref & out
+2. boxing & unboxing
+3. Run time, Compile time, IL (Intermidid Langugaes), Jit Compiler, CLR (Common Languages Runtime)
+4. OOP, Object, Class.
+
+
+
+1. ref & out
+ref & out - vazifasi value type dagi ozgaruvchilar huddi referance type daka tutishga yordam beradi
+
+using System.Diagnostics.Metrics;
+using System.Text;
+using System.Threading.Channels;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+/*
+1.Student class kamida 6 ta prop:
+    1 ta list shu classda 2 xil usulda object olasiz va Display method yaratib chaqirasiz.
+    2. Tepadagi ishlar University classi uchun
+    3. Tepadagi tasklar Event classi uchun
+*/
+
+namespace OOP_TASK_25_26_27
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            //var sb1 = new StringBuilder("hello ");
+            
+            //Console.WriteLine(sb1); // hello - bunga boshida Heap hotirdan qaraganda hello ozi turadi
+            //Do(sb1); // kegin do ishlidi ishlagandan
+            //Console.WriteLine(sb1); // hello world - bu joydagi Console Heap ga qaraganda Heap da hello world turgan boladi.
+            // tushunki bu referance type bolgani uchun pasdigi kod append qilib qoshib qoymoqda
+
+
+            var son = 55;
+            Console.WriteLine(son); // 1. Stack ga qaraganda stack da 55 turgan boladi
+            Do1(son); // kegin bunga keginda Do1 ishlidi
+            Console.WriteLine(son); 
+        }
+
+        static void Do(StringBuilder sb)
+        {
+            // Console 1 va 2 hotiradigi bitta joyga qaragani uchun ozgarib qoldi
+            sb.Append("world"); // bu Heap digi hotiraga world sozini Append qilib qoyadi hello ga world qoshilib qoladi
+        }
+        
+        static void Do1(int n)
+        {
+            // hotirada ikkilasi ikkihil joyga qaramoqda Console 1 va 2 ikkilasi bitta narsani yani Mani da bosa Do1 esa Copy da ishlagan amal tasir qilamgan
+            n += 100; // stack da kopiya hosil boladi Do1 amal shu musha ustuda amal qiladi asosiy son ga tegmaydi
+            // 155 bolganda kegin Do1 ishi tugagandan kegin chiqayotganda tepadigi son pasdagi amaldan habari yoq boladi 
+        }
+    }
+}
