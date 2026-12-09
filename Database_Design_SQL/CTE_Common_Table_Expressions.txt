@@ -1,0 +1,143 @@
+create database Common_Table_Expressions;
+
+create table users
+(
+    id         serial primary key,
+    full_name  varchar(100) not null,
+    email      varchar(150) not null unique,
+    age        integer,
+    created_at timestamp default CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO users (id, full_name, email, age, created_at)
+VALUES
+(1, 'Ali Valiyev', 'ali@gmail.com', 22, '2026-11-20 06:07:55.511745'),
+(2, 'Vali Karimov', 'vali@gmail.com', 25, '2026-11-20 06:07:55.511745'),
+(3, 'Hasan Aliyev', 'hasan@gmail.com', 21, '2026-11-20 06:07:55.511745'),
+(4, 'Malika Sobirova', 'malika@gmail.com', 24, '2026-11-20 06:07:55.511745'),
+(5, 'Sardor Ergashev', 'sardor@gmail.com', 23, '2026-11-20 06:07:55.511745'),
+(9, 'Davron Ergashev', 'davron@gmail.com', 24, '2026-11-20 06:12:31.058392');
+
+-- 2026-yil noyabr oyida ro'yxatdan o'tgan va yoshi barcha foydalanuvchilarning o'rtacha yoshidan katta bo'lgan foydalanuvchilarni toping
+select * from users where created_at >= '2026-11-01' and created_at < '2026-12-01' and age > (select floor(avg(age)) from users);
+
+with
+    all_users as (select * from users),
+    avg_age as (select avg(age) as age_val from all_users),
+    created_at_novem as (select * from all_users where created_at >= '2026-11-01' and created_at < '2026-12-01')
+select * from created_at_novem where age > (select age_val from avg_age);
+
+
+=======================================================================================================================
+
+
+CREATE TABLE members (
+    id SERIAL PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    age INTEGER,
+    membership_type VARCHAR(30),
+    joined_at DATE
+);
+
+CREATE TABLE workout_sessions (
+    id SERIAL PRIMARY KEY,
+    member_id INTEGER REFERENCES members(id),
+    workout_type VARCHAR(50),
+    duration_minutes INTEGER,
+    calories_burned INTEGER,
+    session_date DATE
+);
+
+INSERT INTO members
+(full_name, age, membership_type, joined_at)
+VALUES
+('Ali Valiyev', 22, 'Basic', '2026-10-10'),
+('Malika Sobirova', 28, 'Premium', '2026-11-05'),
+('Sardor Ergashev', 31, 'Basic', '2026-09-15'),
+('Madina Karimova', 24, 'Premium', '2026-12-01'),
+('Jasur Ahmedov', 35, 'VIP', '2026-08-20'),
+('Dilnoza Akbarova', 27, 'Basic', '2026-12-03'),
+('Bekzod Rahimov', 21, 'Premium', '2026-11-18'),
+('Shahnoza Ismoilova', 30, 'VIP', '2026-10-25');
+
+INSERT INTO workout_sessions
+(member_id, workout_type, duration_minutes, calories_burned, session_date)
+VALUES
+(1, 'Running', 40, 350, '2026-11-20'),
+(1, 'Cycling', 30, 250, '2026-12-02'),
+(1, 'Swimming', 45, 400, '2026-12-08'),
+
+(2, 'Yoga', 50, 180, '2026-11-25'),
+(2, 'Running', 35, 320, '2026-12-03'),
+
+(3, 'Weightlifting', 60, 450, '2026-11-28'),
+(3, 'Running', 45, 420, '2026-12-05'),
+(3, 'Cycling', 40, 350, '2026-12-09'),
+
+(4, 'Yoga', 40, 150, '2026-12-04'),
+(4, 'Swimming', 55, 480, '2026-12-07'),
+
+(5, 'Weightlifting', 70, 550, '2026-11-22'),
+(5, 'Running', 60, 600, '2026-12-01'),
+(5, 'Cycling', 50, 450, '2026-12-06'),
+
+(6, 'Running', 30, 280, '2026-12-05'),
+(6, 'Yoga', 45, 160, '2026-12-08'),
+
+(7, 'Swimming', 60, 500, '2026-11-30'),
+(7, 'Running', 40, 380, '2026-12-09'),
+
+(8, 'Weightlifting', 55, 420, '2026-11-27'),
+(8, 'Cycling', 45, 400, '2026-12-02');
+
+
+-- Easy — Tasks 1–5
+-- Task 1. Above Average Duration
+-- Barcha mashg‘ulotlarning o‘rtacha davomiyligini hisoblang. Faqat o‘rtachadan uzoq davom etgan mashg‘ulotlarni chiqaring.
+with avg_duration_minuts as (select avg(duration_minutes) as avg_duration_val from workout_sessions)
+select * from workout_sessions where duration_minutes > (select avg_duration_val from avg_duration_minuts);
+
+-- Task 2. Older Members
+-- Barcha a'zolarning o‘rtacha yoshini hisoblang. Yoshi o‘rtacha yoshdan katta bo‘lgan a'zolarni chiqaring.
+with avg_age as (select avg(age) as avg_age_val from members)
+select * from members where age > (select avg_age_val from avg_age);
+
+-- Task 3. December Sessions
+-- 2026-yil dekabr oyida o'tkazilgan barcha mashg‘ulotlarni chiqaring.
+select * from workout_sessions  where session_date >= '2026-12-01' and session_date < '2027-01-01';
+
+-- Task 4. High-Calorie Sessions
+-- 400 kaloriyadan ko‘proq sarflangan mashg‘ulotlarni chiqaring. Natijada mashg‘ulot turi, davomiyligi va sarflangan kaloriyalar ko‘rsatilsin.
+select workout_type, duration_minutes, calories_burned from workout_sessions where calories_burned > 400;
+
+-- Task 5. Premium Members
+-- Premium turidagi a'zolarni ajrating. Keyin ushbu a'zolarning ma'lumotlarini chiqaring.
+with premium_member as (select * from members where membership_type = 'Premium')
+select full_name, age, membership_type, joined_at from premium_member;
+
+-- 3. Medium — Tasks 6–10
+-- Task 6. Members and Their Sessions
+-- Mashg‘ulotlarda qatnashgan a'zolarni aniqlang. Natijada a'zoning ismi, mashg‘ulot turi va davomiyligini ko‘rsating.
+with join_member as (select m.full_name, ws.workout_type, ws.duration_minutes from members as m join workout_sessions ws on m.id = ws.member_id)
+select full_name, workout_type, duration_minutes from join_member;
+
+-- Task 7. December Sessions of Premium Members
+-- Faqat Premium a'zolar tomonidan 2026-yil dekabr oyida bajarilgan mashg‘ulotlarni chiqaring.
+select * from members;
+select * from workout_sessions;
+
+with
+    premium_members as (select * from members where membership_type = 'Premium'),
+
+
+
+-- Task 8. Long Running Sessions
+-- Avval Running turidagi mashg‘ulotlarni ajrating. Keyin davomiyligi barcha mashg‘ulotlarning o‘rtacha davomiyligidan yuqori bo‘lgan Running mashg‘ulotlarini chiqaring.
+
+-- Task 9. Members Without Sessions
+-- Hali birorta ham mashg‘ulotda qatnashmagan a'zolarni aniqlang.
+
+-- Task 10. Members with High-Calorie Sessions
+-- Kamida bitta mashg‘ulotda 450 kaloriyadan ko‘proq sarflagan a'zolarni aniqlang. Har bir a'zo natijada faqat bir marta ko‘rsatilishi kerak.
+
