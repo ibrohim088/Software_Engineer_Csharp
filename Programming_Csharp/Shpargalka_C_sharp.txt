@@ -32,16 +32,15 @@ All Questions
 29. Collection
 30. null-coalescing operator & null-conditional operator
 31. Linq / Lambada / Anonim
-32. ASP.NET core WEB API => API ( middleware / controller / service / modules), JSON (Serialize, Deserialaze), gRPS, DTO, POSTMAN
+32. ASP.NET core WEB API => API ( middleware / controller / service / modules), JSON (Serialize, Deserialaze), gRPS
 33. File lar bilan ishlash 1 qism
-34. try catch finally exceptions
-35. Asynhron coding
-36. ORM
-37. Telegram BOT
+34. try catch finally exceptions, - 58.59.60 
+35. DTO - 58.59.60
+36. Asynhron coding - 61.62.63
+37. ORM part - 1
+38. ORM part - 2
+39. Telegram BOT
 
-
-Home task - 40 - 41 - 42: SOLID haqida 20ta asosi foydali tomini topish kegin 20ta foydasiz tomonini topish
-Home task - 49 - 50 - 51: telegram kanaldagi tasklarni qilish Linq / Lambada / Anonim
 
 All Answers ------------------------------------------------------------------------------------
 ================================================================================================
@@ -341,10 +340,9 @@ yokida register & login larni abstraction qilib qoysak boladi login qilayotgan p
 
 Abstraction - savollar (abstraction nama ozi, abstraction ga qanaqib erishamiz, abstraction da nma foydalari bor)
 
-abstraction nama ozi - malhumlik ikki hil turi bor - lose compilling va type
-abstraction ga qanaqib erishamiz - dasturlashda c# da abstract class orqali abstraction ga erishsa boladi kegin Interface orqali abstraction ga erishamiz
-abstraction da nma foydalari bor
-
+abstraction nama ozi - malhumlik ikki hil turi bor - lose compilling va type compilling
+abstraction ga qanaqib erishamiz - abstract class orqali va interface orqali
+abstraction da nma foydalari bor - lose compilling qilib beradi kod switchebel boladi type compilling bolib qolmaydi
 ```
 public void Do1() {
 	Console.WriteLine("Abstraction emas")
@@ -360,6 +358,8 @@ public abstract Do3(); // 100% abstraction tushunki body yo'q yozish mumkin emas
 Abstract class - ozi 100% abstraction emas
 Interface - 100% abstraction hisoblanadi. interface da body bomidi
 
+abstract class - dan inhertance olsa boladi
+interface - implement qilinadi
 
 Question: abstract class vs interface - farqi nmada
 
@@ -1244,9 +1244,69 @@ Qisqa kod:
 31. Linq / Lambada / Anonim methods ------------------------------------------------------------
 ================================================================================================
 
-Linq - 
-Lambada - 
-Anonim Methods - 
+ozi ikkihil dastur yozsa boladi:
+1. Code-First Code Approach - asosiy logikalar code da boladi database da esa table column row lar boladi
+2. Database-First Database Approach - asosiy logikalar database da boladi code da esa api lar olib chiqilingan boladi
+
+foydasi nmada agar database bizada oracl bosa 
+
+Linq - lar collection lar uchun ishlatilinadi, linq hammasi parant class ga yozilgan, kop linq lar extentions methods boladi, orm da linq yozvotganda orm uni sql ga otkazanda 
+Lambada - => shu narsa boladi
+Anonim Methods - nomi yoq methods (n => n % 2 == 0) shu anonim methods diyiladi
+
+var array = new List<int>() { 1, 2, 3, 4, 5, 6 };
+
+// 1. Expression lambda
+var r1 = array.Where(n => n % 2 == 0);
+
+// 2. Method group
+var r2 = array.Where(IsEven);
+
+// 3. Statement lambda
+var r3 = array.Where(n =>
+{
+    var remainder = n % 2;
+    return remainder == 0;
+});
+
+static bool IsEven(int n) => n % 2 == 0;
+
+
+Linq ------------------------------
+
+agar linq lar condition bosa - unda delegate lardan predicate oladi, return bool qiladi
+agar linq lar not condition bosa - unda delegate lardan func oladi oxirgi generic ni return qiladi 
+
+linq lar condition bosa - unda oziga delegate lardan predicate qaytaradigan argument oladi oziga
+linq lar not condition bosa - unda oziga delegate lardan func qaytaradigan argument oladi oziga
+
+linq lar ozi qaytaradigan narsasi bu generic yani nma uchun ishlatilinsa ushani qaytaradi
+
+Where: condition
+Select: not condition 
+
+oladigan narsa bilan qaytaradigan narsi farq qiladi
+
+
+OrderBy: not condition
+OrderByDescending: not condition
+
+Count: condition
+Sum: not condition
+Min: not condition
+Max: not condition
+Average: not condition
+
+All: condition
+Any: condition
+
+First: condition
+FirstOrDefault: condition
+Last: condition
+LastOrDefault: condition
+Single: condition
+SingleOrDefault: condition
+
 
 ================================================================================================
 32. ASP.NET core WEB API => API ----------------------------------------------------------------
@@ -1256,22 +1316,41 @@ Anonim Methods -
 33. File lar bilan ishlash 1 qism (PART - 1) ---------------------------------------------------
 ================================================================================================
 
-================================================================================================
-33. File lar bilan ishlash 2 qism (PART - 2) ---------------------------------------------------
-================================================================================================
+File
+FileInfo
+Directory (folder lar bilan ishlash uchun)
+DirectoryInfo (folder lar bilan ishlash uchun)
+Path
+
+csv - file ichida malumot saqlanishi
+BookId Name Author
+1 HarryPoter JJ
+
 
 ================================================================================================
 34. try catch finally exceptions ---------------------------------------------------------------
 ================================================================================================
 
+DTO - Data Transfer Object
+try catch finally - 
+exceptions - 
+
 ================================================================================================
-35. Asynhron coding ----------------------------------------------------------------------------
+35. DTO ----------------------------------------------------------------------------------------
 ================================================================================================
 
 ================================================================================================
-36. ORM ----------------------------------------------------------------------------------------
+36. Asynhron coding ----------------------------------------------------------------------------
 ================================================================================================
 
 ================================================================================================
-37. Telegram BOT -------------------------------------------------------------------------------
+37. ORM - part - 1 -----------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+38. ORM - part - 2 -----------------------------------------------------------------------------
+================================================================================================
+
+================================================================================================
+39. Telegram BOT -------------------------------------------------------------------------------
 ================================================================================================

@@ -1,0 +1,87 @@
+tugatilinmagan
+
+STACK<T> — 10 ta vazifa
+Konteyner — Stack<int> yarating, unga 5, 10, 15, 20 sonlarini qo'shing va barchasini Pop() qilib ekranga chiqaring.
+
+Teskari so'z — Stack<char> yordamida kiritilgan so'zni teskari yozib chiqaring (masalan "salom" → "molas").
+
+Qavslar tekshiruvi — Stack<char> yordamida "(()[]{}" kabi qavslar to'g'ri yopilganini tekshiring.
+
+Undo (bekor qilish) — Stack<string> yordamida matn muharririning oddiy "undo" funksiyasini yasang: har bir yozilgan so'z stack'ga tushadi, Undo() oxirgi so'zni olib tashlaydi.
+
+Peek vs Pop — Stack<int> yaratib, Peek() va Pop() farqini amalda ko'rsating. Stack bo'sh bo'lganda Peek() chaqirsangiz nima bo'ladi?
+
+Eng katta element — Stack<int> ichidagi eng katta sonni toping (stack'ni buzmasdan yoki buzib, o'zingiz hal qiling).
+
+Sonlar yig'indisi — Stack<int> ga 1..10 sonlarini qo'shing, barchasini Pop() qilib yig'indisini hisoblang.
+
+Count va Contains — Stack<string> yarating, Count va Contains() metodlarini ishlatib, stack'da element bor-yo'qligini tekshiring.
+
+Binary konvertatsiya — Stack<int> yordamida o'nlik sonni ikkilik (binary) sanoq sistemasiga o'tkazing.
+
+Stack to Array — Stack<int> ni massivga aylantiring (ToArray()) va teskari tartibda ekanini tekshiring.
+
+🚶 QUEUE<T> — 10 ta vazifa
+Navbat — Queue<string> yarating, 3 kishini navbatga qo'ying (Enqueue), keyin birma-bir Dequeue qilib chiqaring.
+
+Printer navbati — Queue<string> yordamida printerga yuborilgan hujjatlar navbatini simulyatsiya qiling (3 ta hujjat qo'shing, keyin chop eting).
+
+Peek test — Queue<int> da Peek() metodi bilan navbat boshidagi elementni ko'ring, Dequeue qilmasdan.
+
+Count tekshiruv — Queue<int> ga 5 element qo'shing, Count ni tekshiring, 2 ta Dequeue qiling, yana Count ni tekshiring.
+
+Juft/toq ajratish — Queue<int> da sonlarni kiriting, faqat juft sonlarni boshqa Queue<int> ga ko'chiring.
+
+Bank navbati — Queue<string> bilan bank mijozlari navbatini yasang: mijoz qo'shish va xizmat ko'rsatish (Dequeue) metodlarini yozing.
+
+Contains tekshirish — Queue<string> da Contains() yordamida ma'lum bir element bor-yo'qligini aniqlang.
+
+Queue to Array — Queue<int> ni massivga o'giring va tartibini tekshiring (FIFO tartibida saqlanadi).
+
+Bo'shatish — Queue<int> ni to'liq bo'shatish uchun while (queue.Count > 0) queue.Dequeue(); sikli bilan yig'indisini hisoblang.
+
+Ikki navbat birlashtirish — Ikkita Queue<int> ni bitta yangi Queue<int> ga birlashtiring (avval birinchisini, keyin ikkinchisini).
+
+📖 DICTIONARY<TKey, TValue> — 10 ta vazifa
+Telefon kitobi — Dictionary<string, string> yarating: ism → telefon raqami. 3 ta yozuv qo'shing va ekranga chiqaring.
+
+Element qo'shish va o'qish — Dictionary<int, string> yarating, kalit bo'yicha qiymatni oling (dict[1]).
+
+ContainsKey — Dictionary<string, int> da ContainsKey() yordamida kalit bor-yo'qligini tekshiring (xato bermasligi uchun).
+
+TryGetValue — Dictionary<string, int> da TryGetValue() yordamida xavfsiz qiymat olishni mashq qiling.
+
+O'chirish — Dictionary<string, int> dan Remove() bilan element o'chiring va Count o'zgarganini tekshiring.
+
+Kalitlar va qiymatlar — Dictionary<int, string> da Keys va Values xossalarini ishlatib, ularni alohida chiqaring.
+
+So'zlar chastotasi — Berilgan matndagi so'zlar necha marta uchrashini Dictionary<string, int> bilan hisoblang.
+
+Yangilash — Dictionary<string, int> da mavjud kalit qiymatini oshiring (dict["olma"] += 1).
+
+Foreach bo'ylab yurish — Dictionary<string, double> ni foreach (var item in dict) bilan aylanib chiqing va KeyValuePair ni ishlating.
+
+Eng katta qiymat — Dictionary<string, int> da eng katta qiymatga ega kalitni toping.
+
+
+
+🔗 LINKEDLIST<T> — 10 ta vazifa
+Ro'yxat yaratish — LinkedList<int> yarating, AddLast() bilan 1, 2, 3 qo'shing va ekranga chiqaring.
+
+Boshiga va oxiriga — LinkedList<string> da AddFirst() va AddLast() farqini amalda ko'rsating.
+
+Birinchi va oxirgi — LinkedList<int> da First va Last xossalarini ishlatib, chekka elementlarni chiqaring.
+
+Node topish — LinkedList<int> da Find() yordamida element toping va node.Value ni chiqaring.
+
+Oldiga/keyin qo'shish — Topilgan node'dan keyin AddAfter() va oldin AddBefore() bilan yangi element qo'shing.
+
+O'chirish — LinkedList<int> dan Remove() va RemoveFirst() / RemoveLast() bilan elementlarni o'chiring.
+
+Foreach bo'ylab yurish — LinkedList<string> ni foreach bilan aylanib, har bir elementni chiqaring.
+
+Teskari yurish — LinkedList<int> ning Last node'idan boshlab Previous xossasi orqali teskari yurib chiqing.
+
+Node o'chirish — Topilgan node'ni Remove(node) orqali o'chiring.
+
+Count va Clear — LinkedList<int> ga elementlar qo'shib, Count ni tekshiring, keyin Clear() bilan tozalang.
